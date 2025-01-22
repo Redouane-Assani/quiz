@@ -45,7 +45,20 @@ if (($login = getSessionLogin()) != false){
                 - contindra un champ masqué associant au nom "startQuiz" la valeur "yes" 
                 - Visible par l'utilisateur, uniquement un bouton proposant de Démarrer un Quiz-->
 
+        <html>
+        <form method="get" action="quiz.php">
+        <input name="startQuiz" type="hidden" value="yes" />
+        <input type="submit" value="Démarrer un Quiz" />
+
+        </form>
+
+        </html>
+
+        
+
         <?php
+
+        
     }
 
 } else {
