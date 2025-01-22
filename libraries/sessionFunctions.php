@@ -11,7 +11,8 @@
  * 
  * S'il est authentifié, création d'un fichier utilisant le login de la personne, format ./temp/quiz_login.csv. Ce fichier contiendra "0;0;0\n".Puis la fonction recharge la page quiz.php
  */
-function startQuizForSession(){
+function startQuizForSession()
+{
     # A COMPLETER
 }
 
@@ -22,7 +23,8 @@ function startQuizForSession(){
  * Vérifie que l'utilisateur authentifié dispose d'un quiz actif
  * @return bool true si l'utilisateur a un quiz (fichier ./temp/quiz_login.csv), false sinon
  */
-function sessionHasCurrentQuiz(){
+function sessionHasCurrentQuiz()
+{
     # A COMPLETER
 }
 
@@ -32,7 +34,8 @@ function sessionHasCurrentQuiz(){
  * Supprime la sauvegarde du quiz pour la session en cours
  * @return bool true si l'opération s'est bien déroulée, false sinon
  */
-function closeQuizForSession(){
+function closeQuizForSession()
+{
     # A COMPLETER
 }
 
@@ -44,6 +47,20 @@ function closeQuizForSession(){
  * @return bool false si aucune session n'est enregistrée
  * @return string login si une session est enregistée
  */
-function getSessionLogin(){
-    # A COMPLETER
+function getSessionLogin()
+{
+
+    $session = './temp/login.txt';
+
+    if (file_exists($session)) {
+        $login = file_get_contents($session);
+
+        if ($login) {
+            return ($login);
+        } else {
+            return False;
+        }
+    } else {
+        return False;
+    }
 }
