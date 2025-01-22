@@ -94,4 +94,8 @@ function saveNewQuestionCorrectAnswer($answer, $saveFile){
  */
 function getSaveFileContent($saveFile){
    # A COMPLETER
+   $file = fopen("./temp/quiz_login.csv", 'r');
+   $contents = fgetcsv($file, null, ";" );
+   fclose($file);
+   return($contents);   
 }
