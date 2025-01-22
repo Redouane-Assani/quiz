@@ -7,6 +7,9 @@
 </head>
 <body>
     <!-- TACHE 1A : Inclure la navbar développée -->
+    <?php
+    require('partials/navbar.php') ;
+    ?>
     <h1>Projet Quiz SIO</h1>
 
     <h3>Identification</h3>
