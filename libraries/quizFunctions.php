@@ -65,10 +65,27 @@ function displayNewQuestion($login){
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
 function randomCapitalsQuestion(){
-   
     # A COMPLETER
+    $file = fopen('./quiz_data/capitales.csv', 'r');
+    $lines = file('./quiz_data/capitales.csv');
+    $nbQuestions = count($lines);
+    $i = 0;
+    $randomQuestion = rand($i, $nbQuestions-1);
 
-}
+    do {
+        $i++;
+        if ($i == $randomQuestion) {
+            $capitale = explode(",", $lines[$i]);
+            $question = array(
+                0 => $capitale[0],
+                1 => $capitale[1],
+                2 => $capitale[2]
+            );
+        }
+    } while ($i !== $randomQuestion);
+
+    return $question;
+};
 
 // ----------TACHE 2F : Compléter la fonction saveNewQuestionCorrectAnswer ----------------------
 
