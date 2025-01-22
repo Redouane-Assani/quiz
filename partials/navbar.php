@@ -9,9 +9,9 @@
 -->
 
 <nav>
-    <ul>Déconnexion</ul>
+    <a href="./scripts/disconnect.php"><ul>Déconnexion</ul></a>
     <br>
-    <ul>Accueil</ul>
+    <a href="index.php"><ul>Accueil</ul></a>
 </nav>
 <br>
 <br>
