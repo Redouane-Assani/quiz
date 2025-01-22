@@ -7,13 +7,17 @@ POST !
 -->
 
 <?php
+
+
+
+
 $login = ""; #Contiendra le login si l'identification est bonne
 $isValidId = false; #Booléen pour savoir si l'identification est bonne
 $ids = fopen("../login_data/logins.csv", "r"); #Ouverture du fichier contenant les logins, en mode lecture
 while( ($line = fgetcsv($ids, null, ";") ) != false) { #Chaque ligne du fichier est parcourue, donnant la variable $line qui est un tableau
                                                         # $line[0] : champ à gauche du premier séparateur ; $line[1] : champ suivant...
     if ($_POST["login"] == $line[0] & $_POST["mdp"] == $line[1]){
-        $login = $_POST["login"] + ";" + $_POST["mdp"];
+        $login = $_POST["login"];
         $isValidId = true;
     }
     
@@ -27,6 +31,9 @@ if ($isValidId == true) {
         $loginFile = fopen("../temp/login.txt", "w");
 
         fwrite($loginFile, $login);
+        fclose($loginFile);
+        header("Location: ../quiz.php");
+
         #TACHE 1C : Compléter en y inscrivant le login, en fermant la ressource, puis en renvoyant vers la page quiz.php
 
 } else {
