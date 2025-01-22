@@ -19,6 +19,14 @@
         - methode "POST" (PAS de transmission en clair d'un mot de passe !)      
         -->
 
+        
+        <form method="GET" action="./scripts/verifLogin.php">
+            <input type="text"name="login" placeholder="login" required/>
+            <input type="password" name="mdp" placeholder="mot de passe" required/>
+            <input type="submit" value="se connecter"/>
+        </form>
+
+
 
     <h3>Auteurs</h3>
     <a href="./collaborateurs/collabs.html">Découvrez les auteurs du Quiz !</a>
