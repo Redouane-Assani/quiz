@@ -1,7 +1,8 @@
 <?php
 
 
-// ----------TACHE 2G et 2H : Compléter la fonction displayNewQuestion ----------------------
+
+// ----------TACHE 2G : Compléter la fonction displayNewQuestion ----------------------
 
 /**
  * Affiche une nouvelle question pour le quiz de l'utilisateur passé en login
@@ -16,7 +17,13 @@ function displayNewQuestion($login){
     $question = "";
     $correctAnswer = "";
 
-    #Pour l'instant, seulement ce type de question, mais d'autres viendront
+
+    # -------------------------------------TACHE 3L : ---------------------------------
+    // Permettre la sélection d'un type aléatoire de questions entre algèbre et géographie !
+
+
+
+    #Tache 2 : Pour l'instant, seulement ce type de question, mais d'autres viendront
     $randomQuestion = randomCapitalsQuestion();
     $questionType = $randomQuestion[0];
 
@@ -32,16 +39,16 @@ function displayNewQuestion($login){
     ?>
         <h2>Question : </h2>
 
-        <h3><!-- TACHE 2H : Faire afficher la question --></h3>
+        <h3><!-- TACHE 2G : Faire afficher la question (stockée dans $question)--></h3>
 
         <h4>Votre réponse : </h4>
     <?php
-
+    #Affiche le formulaire de réponse selon le types de questions dont il s'agit (pour l'instant, seulement direct...)
     switch($questionType){
         case "direct":
             ?>
-            <!-- TACHE 2H : Faire afficher un formulaire qui :
-                - enverra vers la page validateAnswer.php
+            <!-- TACHE 2G : Faire afficher un formulaire qui :
+                - enverra vers la page validateAnswer.php, stockée dans le répertoire scripts !
                 - Contiendra un champ caché de nom "login" auquel sera passé le login de l'utilisateur
                 - contiendra un champ "answer" pour indiquer sa réponse-->
 
@@ -54,10 +61,6 @@ function displayNewQuestion($login){
             
     }
 }
-
-
-
-// ----------TACHE 1G : Compléter la fonction randomCapitalsQuestion ----------------------
 
 
 /**
@@ -87,6 +90,118 @@ function randomCapitalsQuestion(){
     return $question;
 };
 
+
+
+
+// ----------TACHES 3C-3D-3E-3F : Compléter randomAlgebraQuestion ----------------------
+
+/**
+ * Renvoie sous la forme d'un tableau une question aléatoire d'algèbre
+ * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
+ */
+function randomAlgebraQuestion(){
+    $question = [];
+
+    $typesOfAlgebraQuestions = 1; # A modifier au fur et à mesure des fusions dans la branche principale (de plus en plus de questions dispo, jusqu'à 4)
+    $randomChoice = rand(1,$typesOfAlgebraQuestions);
+    switch ($randomChoice){
+        case 1:
+            # COMPLETER pour que la question soit obtenue par l'appel à la fonction que vous avez développée
+            break;
+        #LORS DE LA REVISION DE CODE, AJOUTER D'AUTRES CASES AU BESOIN. S'ASSURER QUE LES FONCTIONS DEJA AJOUTEES PAR VOS CAMARADES SONT TJS DISPOS
+    }
+    return $question;
+
+}
+
+// ----------TACHE 3C : Créer une question proposant de trouver le résultat d'une addition ----------------------
+
+/**
+ * Renvoie une question de type addition
+ * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
+ */
+function additionQuestion(){
+    $question = [];
+    $question[0] = "direct";
+
+    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
+
+    #Le tableau $question doit comporter deux autres champs :
+        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 + 5 = ..."
+            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
+        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 7)
+
+    return $question;
+}
+
+// ----------TACHE 3D : Créer une question proposant de trouver le résultat d'une soustraction ----------------------
+
+/**
+ * Renvoie une question de type soustraction
+ * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
+ */
+function soustractionQuestion(){
+    $question = [];
+    $question[0] = "direct";
+
+
+    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
+
+    #Le tableau $question doit comporter deux autres champs :
+        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 5 - 2 = ..."
+            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
+        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 7)
+    #ATTENTION : s'assurer que :
+        # On ne peut pas avoir de réponse négative (tjs faire Gd nb - petit nb)
+        # On ne peut pas avoir de réponse = à 0
+
+    return $question;
+}
+
+
+// ----------TACHE 3E : Créer une question proposant de trouver le résultat d'une multiplication ----------------------
+/**
+ * Renvoie une question de type multiplication
+ * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
+ */
+function multiplicationQuestion(){
+    $question = [];
+    $question[0] = "direct";
+   
+    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
+
+    #Le tableau $question doit comporter deux autres champs :
+        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 * 5 = ..."
+            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
+        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 10)
+
+    return $question;
+}
+
+
+// ----------TACHE 3F : Créer une question proposant de trouver le résultat d'une division ----------------------
+/**
+ * Renvoie une question de type division
+ * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
+ */
+function divisionQuestion(){
+    $question = [];
+    $question[0] = "direct";
+    
+    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
+
+    #Le tableau $question doit comporter deux autres champs :
+        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 8 / 2 = ..."
+            # !!!!!!! 8 et 2 sont ici des exemples, ces nombres doivent être aléatoires !
+        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 4)
+    # ATTENTION : s'assurer que la réponse est toujours un NOMBRE ENTIER !
+
+    return $question;
+}
+
+
+
+
 // ----------TACHE 2F : Compléter la fonction saveNewQuestionCorrectAnswer ----------------------
 
 /**
@@ -99,10 +214,10 @@ function randomCapitalsQuestion(){
 function saveNewQuestionCorrectAnswer($answer, $saveFile){
    
     # A COMPLETER
+    # Pour rappel le contenu du fichier csv est le suivant : numéro de question;bonne réponse;score
 
 }
 
-// ----------TACHE 1H : Compléter la fonction getSaveFileContent ----------------------
 
 /**
  * Renvoie le contenu du fichier de sauvegarde
@@ -110,9 +225,23 @@ function saveNewQuestionCorrectAnswer($answer, $saveFile){
  * @return Array $contents : [0]: numéro de dernière question ; [1]: réponse correcte de la dernière question ; [2]: score
  */
 function getSaveFileContent($saveFile){
-   # A COMPLETER
-   $file = fopen("./temp/quiz_login.csv", 'r');
+
+   $file = fopen($saveFile, 'r');
    $contents = fgetcsv($file, null, ";" );
    fclose($file);
    return($contents);   
+}
+
+
+#------------TACHE 3A : Ecrire une fonction permettant de vérifier si la limite de questions du quiz est atteinte---------------
+
+/**
+ * Renvoie true si la limite de question du quiz est atteinte
+ * @param string $login : l'identifiant de l'utilisateur
+ * @param int $questionsLimit : Le nombre total de questions pour cette session de quiz
+ * @return bool true si la fin du quiz est atteinte ; false sinon
+ */
+function isQuizFinished($login, $questionsLimit){
+    #A COMPLETER
+    #Rappel : le numéro de la dernière question posée est le premier champ du fichier ./temp/quiz_login.csv, avec "login" = identifiant de l'utilisateur
 }

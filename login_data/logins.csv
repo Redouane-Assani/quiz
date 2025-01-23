@@ -1,3 +1,4 @@
-sio;sio
-bob;123
-alice;987
+sio;sio;admin
+bob;123;user
+alice;987;user
+root;root;admin

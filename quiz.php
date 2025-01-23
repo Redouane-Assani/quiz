@@ -21,7 +21,16 @@ if (($login = getSessionLogin()) != false){
     if (sessionHasCurrentQuiz() == true) 
     {
 
-        #TACHE 2D : Si l'utilisateur a démarré un quiz, faire afficher les questions ici (voir fichier quizFunctions)
+            #TACHE 2D : Si l'utilisateur a démarré un quiz, faire afficher les questions ici (voir fichier quizFunctions)
+        # PENSER A IMPORTER LA BIBLIOTHEQUE quizFunctions ;)
+
+
+        #TACHE 3A : Conditionner l'affichage du question au fait que la limite de questions du Quiz n'est pas encore atteinte
+        #Fixer, pour l'instant, la limite à cinq questions
+        #Si la limite est atteinte, renvoyer vers la page quizEnd.php
+        #Passer à cette page le nombre de questions limite avec la syntaxe suivante :
+        #       quizEnd.php?totalQuestions=...
+
         
     } 
     elseif ( $_GET["startQuiz"]!= null)
@@ -40,11 +49,7 @@ if (($login = getSessionLogin()) != false){
     #S'il n'y a pas de quiz, on propose d'en commencer un
     {
         ?>
-            <!-- TACHE 1E : 
-             Créer un formulaire qui renvoie sur cette page (quiz.php) :
-                - contindra un champ masqué associant au nom "startQuiz" la valeur "yes" 
-                - Visible par l'utilisateur, uniquement un bouton proposant de Démarrer un Quiz-->
-
+            
         <html>
         <form method="get" action="quiz.php">
         <input name="startQuiz" type="hidden" value="yes" />

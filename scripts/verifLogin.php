@@ -1,11 +1,3 @@
-<!-- 
-TACHE 1C :
-    - Vérifier si les champs "login" et "mdp" obtenus depuis le formulaire à "index.php" se trouvent bien le fichier ./data/logins.csv
-    - S'ils ne s'y trouvent pas, renvoyer à index.php
-    - S'ils s'y trouvent, envoyer vers quiz.php ET stocker dans ./temp/login.txt le nom de l'utilisateur
-POST !
--->
-
 <?php
 
 
