@@ -15,19 +15,14 @@ function startQuizForSession()
 {
     $login = getSessionLogin();
 
-    if ($login) {
-        return ($login);
+    if ($login != false) {
+        $file = fopen("./temp/quiz_$login.csv", 'w');
+        fwrite($file, '0;0;0\n');
+        fclose($file);
         header("Location: quiz.php");
     } else {
-        return False;
         header("Location: index.php");
     }
-
-    $quizLogin = './temp/quiz_' . $login . '.csv';
-
-    # ATTENTION : le chemin du fichier dépend du login ! Si ./temp/login.txt contient "bob", le fichier de sauvegarde du quiz sera ./temp/quiz_bob.csv 
-    # Pour l'initialisation, écrire dans ce fichier la chaine de caractère "0;0;0\n"
-    # Lors du quiz, les 3 champs du fichier CSV auront le sens suivant : numéro de question;bonne réponse de la question;score
 }
 
 
