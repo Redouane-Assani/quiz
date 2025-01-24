@@ -41,8 +41,11 @@ if (($login = getSessionLogin()) != false){
         #Si l'utilisateur a cliqué sur démarrer un quiz, un fichier de sauvegarde est généré
 
         if ($_GET["startQuiz"] == "yes"){
+            startQuizForSession();
+
             #TACHE 2E : Faire démarrer un quiz
         } else {
+            header("Location: ./index.php");
             #TACHE 2E : Renvoi à l'accueil
         }
 
