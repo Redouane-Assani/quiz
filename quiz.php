@@ -21,11 +21,15 @@ if (($login = getSessionLogin()) != false){
 
     if (sessionHasCurrentQuiz() == true) 
     {
-
+        $quizEnded = isQuizFinished($login, 5);
             #TACHE 2D : Si l'utilisateur a démarré un quiz, faire afficher les questions ici (voir fichier quizFunctions)
         # PENSER A IMPORTER LA BIBLIOTHEQUE quizFunctions ;)
-          
-         displayNewQuestion($login);
+        if ($quizEnded) {
+            header("Location: ./quizEnd.php?totalQuestions=$quizEnded");
+        } else {
+            displayNewQuestion($login);
+        }
+
 
         #TACHE 3A : Conditionner l'affichage du question au fait que la limite de questions du Quiz n'est pas encore atteinte
         #Fixer, pour l'instant, la limite à cinq questions
@@ -33,7 +37,7 @@ if (($login = getSessionLogin()) != false){
         #Passer à cette page le nombre de questions limite avec la syntaxe suivante :
         #       quizEnd.php?totalQuestions=...
 
-        
+
     } 
     elseif ( $_GET["startQuiz"]!= null)
     {

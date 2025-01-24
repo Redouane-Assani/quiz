@@ -245,6 +245,12 @@ function getSaveFileContent($saveFile){
  * @return bool true si la fin du quiz est atteinte ; false sinon
  */
 function isQuizFinished($login, $questionsLimit){
+    $file = "./temp/quiz_$login.csv";
+    $saveFileContent = getSaveFileContent($file);
+    $question = $saveFileContent[0];
+    $limit = ($question >= $questionsLimit);
+    
+    return $limit;
     #A COMPLETER
     #Rappel : le numéro de la dernière question posée est le premier champ du fichier ./temp/quiz_login.csv, avec "login" = identifiant de l'utilisateur
 }
