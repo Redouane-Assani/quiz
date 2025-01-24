@@ -16,7 +16,7 @@
 
 
         
-        <form method="GET" action="./scripts/verifLogin.php">
+        <form method="POST" action="./scripts/verifLogin.php">
             <input type="text"name="login" placeholder="login" required/>
             <input type="password" name="mdp" placeholder="mot de passe" required/>
             <input type="submit" value="se connecter"/>

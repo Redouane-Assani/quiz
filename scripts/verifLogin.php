@@ -6,6 +6,8 @@
 $login = ""; #Contiendra le login si l'identification est bonne
 $isValidId = false; #Booléen pour savoir si l'identification est bonne
 $ids = fopen("../login_data/logins.csv", "r"); #Ouverture du fichier contenant les logins, en mode lecture
+
+
 while( ($line = fgetcsv($ids, null, ";") ) != false) { #Chaque ligne du fichier est parcourue, donnant la variable $line qui est un tableau
                                                         # $line[0] : champ à gauche du premier séparateur ; $line[1] : champ suivant...
     if ($_POST["login"] == $line[0] & $_POST["mdp"] == $line[1]){
