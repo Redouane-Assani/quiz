@@ -23,11 +23,19 @@ function startQuizForSession(){
 
 /**
  * Vérifie que l'utilisateur authentifié dispose d'un quiz actif
- * @return bool true si l'utilisateur a un quiz (fichier ./temp/quiz_login.csv), false sinon
+ * @return bool true si l'utilisateur a un quiz (fichier ./temp/quiz_utilisateur.csv), false sinon
  */
 function sessionHasCurrentQuiz(){
     # A COMPLETER
     # Utiliser la fonction getSessionLogin() à bon escient !
+    $login = getSessionLogin();
+    $existe = file_exists("./temp/quiz_$login.csv");
+    if($existe == true){
+        return true;
+    } else {
+        return false;
+    }
+
 }
 
 #----------------TACHE 2C : Compléter la fonction closeQuizForSession-------------------
