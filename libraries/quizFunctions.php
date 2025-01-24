@@ -29,17 +29,20 @@ function displayNewQuestion($login){
 
     switch($questionType){
         case "direct":
-            #TACHE 2G : affecter aux variables les valeurs récupérées
+            $question=$randomQuestion[1];
+            $correctAnswer=$randomQuestion[2];
             break;
         default:
             header("Location: index.php");
             break;
     }
     #TACHE 2G : Utiliser la fonction adéquate pour sauvegarder la réponse attendue
+    saveNewQuestionCorrectAnswer($correctAnswer, $saveFile);
     ?>
         <h2>Question : </h2>
 
-        <h3><!-- TACHE 2G : Faire afficher la question (stockée dans $question)--></h3>
+        <h3><?=$question?> </h3>
+
 
         <h4>Votre réponse : </h4>
     <?php
@@ -47,11 +50,11 @@ function displayNewQuestion($login){
     switch($questionType){
         case "direct":
             ?>
-            <!-- TACHE 2G : Faire afficher un formulaire qui :
-                - enverra vers la page validateAnswer.php, stockée dans le répertoire scripts !
-                - Contiendra un champ caché de nom "login" auquel sera passé le login de l'utilisateur
-                - contiendra un champ "answer" pour indiquer sa réponse-->
-
+                <form method="GET" action="/scripts/validateAnswer.php">
+                    <input type ="hidden" name ="login" value="<?=$login?>">
+                    <input type ="text" name = "answer" placeholder="votre reponse"> 
+                    <input type="submit" value="Valider" />
+                </form>
             <?php
             break;
 
