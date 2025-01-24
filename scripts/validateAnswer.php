@@ -2,23 +2,26 @@
 
 # TACHE 2H : Compléter le script de vérification de la réponse de l'utilisateur
 
-
-
 # On arrive sur ce script depuis un formulaire comportant deux champs : "login" et "answer"
 require('../libraries/quizFunctions.php');
 
 $login = $_GET['login'];
-$saveFileContent = getSaveFileContent("../temp/quiz_$login.csv");
+$file = "../temp/quiz_$login.csv";
+$saveFileContent = getSaveFileContent($file);
 #Regarder la définition de la fonction pour savoir ce que contient $saveFileContent
+$userAnswer = $_GET["answer"];
+$question = $saveFileContent[0];
+$trueAnswer = $saveFileContent[1];
+$score = $saveFileContent[2];
+$valid = ($trueAnswer == $userAnswer);
 
-# A COMPLETER : extraire la réponse attendue du fichier de sauvegarde
-
-
-# A COMPLETER : vérifier si la réponse fournie par l'utilisateur depuis le formulaire est bien la réponse attendue
-
-# A COMPLETER : si la réponse est bien celle attendue, incrémenter le score de 1 (bonne réponse !) puis sauvegarder le nouveau score dans le fichier de sauvegarde
-# (Il faut réécrire toute la ligne...)
-
+if ($valid) {
+    $score++;
+    $data = "$question;$trueAnswer;$score";
+    $quizFile = fopen($file, "w");
+    fwrite($quizFile, $data);
+    fclose($quizFile);
+}
 
 #Renvoie sur la page du quiz une fois la vérification effectuée
 header("Location: ../quiz.php");
