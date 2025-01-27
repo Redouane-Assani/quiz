@@ -136,6 +136,12 @@ function additionQuestion(){
 
     return $question;
 }
+//--------------------Tâche 4E : Modifier la fonction CI-DESSUS ------------------------
+    // De manière aléatoire, la question peut être de compléter A + B = ..... OU A + .... = C
+
+
+
+
 
 // ----------TACHE 3D : Créer une question proposant de trouver le résultat d'une soustraction ----------------------
 
@@ -160,6 +166,12 @@ function soustractionQuestion(){
 
     return $question;
 }
+//--------------------Tâche 4F : Modifier la fonction CI-DESSUS ------------------------
+    // De manière aléatoire, la question peut être de compléter A - B = ..... OU A - .... = C OU .... - B = C
+
+
+
+
 
 
 // ----------TACHE 3E : Créer une question proposant de trouver le résultat d'une multiplication ----------------------
@@ -180,6 +192,13 @@ function multiplicationQuestion(){
 
     return $question;
 }
+//--------------------Tâche 4G : Modifier la fonction CI-DESSUS ------------------------
+    // De manière aléatoire, la question peut être de compléter A x B = ..... OU A x .... = C
+
+
+
+
+
 
 
 // ----------TACHE 3F : Créer une question proposant de trouver le résultat d'une division ----------------------
@@ -201,9 +220,14 @@ function divisionQuestion(){
 
     return $question;
 }
+//--------------------Tâche 4H : Modifier la fonction CI-DESSUS ------------------------
+    // De manière aléatoire, la question peut être de compléter A / B = ..... OU A / .... = C OU .... / B = C
 
 
 
+
+
+    
 
 // ----------TACHE 2F : Compléter la fonction saveNewQuestionCorrectAnswer ----------------------
 

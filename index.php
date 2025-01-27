@@ -23,6 +23,7 @@
         </form>
 
 
+    <!-- TACHE 4I : Ajouter une section affichant les 3 meilleurs scores -->
 
     <h3>Auteurs</h3>
     <a href="./collaborateurs/collabs.html">Découvrez les auteurs du Quiz !</a>

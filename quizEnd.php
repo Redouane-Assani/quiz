@@ -24,6 +24,14 @@ $performance = ""; # A COMPLETER
 #Supprimer le fichier de sauvegarde du quiz en cours
 # A COMPLETER
 
+
+
+
+
+// ---------------TACHE 4C : -----------------
+    //Réaliser l'insertion du score de l'utilisateur dans le tableau des scores
+
+
 ?>
 
 <!DOCTYPE html>
@@ -40,5 +48,14 @@ $performance = ""; # A COMPLETER
     <h3><!--  Réaliser ici un affichage du score, avec une petite phrase d'accompagnement, l'unité...  --></h3>
 
     <p>C'est une performance <?=$performance?> !</p>
+
+
+<!-- TACHE 4K : 
+ 
+    - Indiquer à l'utilisateur si c'est son meilleur score OU s'il a déjà fait mieux
+    - Afficher le tableau des scores, avec une mise en évidence du score de l'utilisateur
+
+-->
+
 </body>
 </html>
