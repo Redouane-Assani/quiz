@@ -105,10 +105,13 @@ function randomCapitalsQuestion(){
 function randomAlgebraQuestion(){
     $question = [];
 
-    $typesOfAlgebraQuestions = 1; # A modifier au fur et à mesure des fusions dans la branche principale (de plus en plus de questions dispo, jusqu'à 4)
+    $typesOfAlgebraQuestions = 2; # A modifier au fur et à mesure des fusions dans la branche principale (de plus en plus de questions dispo, jusqu'à 4)
     $randomChoice = rand(1,$typesOfAlgebraQuestions);
     switch ($randomChoice){
         case 1:
+            $question = multiplicationQuestion();
+            break;
+        case 2:
             $question = divisionQuestion();
             # COMPLETER pour que la question soit obtenue par l'appel à la fonction que vous avez développée
             break;
@@ -171,13 +174,11 @@ function soustractionQuestion(){
 function multiplicationQuestion(){
     $question = [];
     $question[0] = "direct";
-   
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
-
-    #Le tableau $question doit comporter deux autres champs :
-        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 * 5 = ..."
-            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
-        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 10)
+    $nb1= rand(1,10);
+    $nb2= rand(1,10);
+    $resultat = $nb1 * $nb2;
+    $question[1] = "Quelle est le résultat de". $nb1 . " x ". $nb2;
+   $question[2] = $resultat;  
 
     return $question;
 }
