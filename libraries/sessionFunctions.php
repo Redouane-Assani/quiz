@@ -17,7 +17,7 @@ function startQuizForSession()
 
     if ($login != false) {
         $file = fopen("./temp/quiz_$login.csv", 'w');
-        fwrite($file, '0;0;0\n');
+        fwrite($file, "0;0;0\n");
         fclose($file);
         header("Location: quiz.php");
     } else {
@@ -131,6 +131,11 @@ function getUserList()
  */
 function getScore($login)
 {
+    require_once('./libraries/quizFunctions.php');
+    $file = "./temp/quiz_$login.csv";
+    $saveFileContent = getSaveFileContent($file);
+    $score = $saveFileContent[2];
+    return $score;
     #A COMPLETER
     # Rappel : pour l'utilisateur "bob", le score est stocké dans le 3e champ du fichier ./temp/quiz_bob.csv
 }

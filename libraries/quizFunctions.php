@@ -50,7 +50,7 @@ function displayNewQuestion($login){
     switch($questionType){
         case "direct":
             ?>
-                <form method="GET" action="/scripts/validateAnswer.php">
+                <form method="GET" action="./scripts/validateAnswer.php">
                     <input type ="hidden" name ="login" value="<?=$login?>">
                     <input type ="text" name = "answer" placeholder="votre reponse"> 
                     <input type="submit" value="Valider" />
