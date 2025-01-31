@@ -21,10 +21,26 @@ function displayNewQuestion($login){
     # -------------------------------------TACHE 3L : ---------------------------------
     // Permettre la sélection d'un type aléatoire de questions entre algèbre et géographie !
 
+    $randomQuestion = [];
 
+    $nbaleatoire = rand(1,2);
+
+    switch($nbaleatoire){
+        case 1:
+            $randomQuestion = randomCapitalsQuestion();
+            break;
+        case 2:    
+            $randomQuestion = randomAlgebraQuestion(); 
+            break;
+
+
+    }
 
     #Tache 2 : Pour l'instant, seulement ce type de question, mais d'autres viendront
-    $randomQuestion = randomCapitalsQuestion();
+   
+
+
+
     $questionType = $randomQuestion[0];
 
     switch($questionType){
