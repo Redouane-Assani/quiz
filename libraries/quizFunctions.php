@@ -49,11 +49,11 @@ function displayNewQuestion($login)
     switch ($questionType) {
         case "direct":
             ?>
-            <!-- TACHE 2G : Faire afficher un formulaire qui :
-                - enverra vers la page validateAnswer.php, stockée dans le répertoire scripts !
-                - Contiendra un champ caché de nom "login" auquel sera passé le login de l'utilisateur
-                - contiendra un champ "answer" pour indiquer sa réponse-->
-
+                <form method="GET" action="./scripts/validateAnswer.php">
+                    <input type ="hidden" name ="login" value="<?=$login?>">
+                    <input type ="text" name = "answer" placeholder="votre reponse"> 
+                    <input type="submit" value="Valider" />
+                </form>
             <?php
             break;
 

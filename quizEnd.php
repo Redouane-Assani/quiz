@@ -3,26 +3,25 @@ require('./libraries/sessionFunctions.php');
 
 #----------------TACHE 3B : Compléter la page de résultat du Quiz------------------
 
-
 #Récupérer le login de l'utilisateur
-$login = ""; # A COMPLETER
+$login = getSessionLogin(); # A COMPLETER
 #Récupérer le score de l'utilisateur 
-$score = 0; # A COMPLETER (vous venez de coder une fonction pour ça...)
-
+$score = getScore($login); # A COMPLETER (vous venez de coder une fonction pour ça...)
 #Récupérer la limite de question, passée à la page par la méthode HTTP GET
-$questionsLimit = ""; # A COMPLETER
-
+$questionsLimit = $_GET["totalQuestions"]; # A COMPLETER
 #Calculer le score sous forme de pourcentage
-$scorePercentage = 0; # A COMPLETER
+$scorePercentage = ($score / $questionsLimit) * 100; # A COMPLETER
 
 #Mettre dans une variable un commentaire sur la performance du joueur
-$performance = ""; # A COMPLETER
+$performance = $scorePercentage < 31 ? "Tu n'es vraiment pas ouf ..." :
+    ($scorePercentage < 51 ? "Tu peux mieux faire ..." : 
+    ($scorePercentage < 81 ? "Il y a du niveau ..." : 
+    ($scorePercentage < 100 ? "Tu es très bon !" : "WOW ! Excellent !"))); # A COMPLETER
 #Changer le commentaire selon la performance du joueur
-
-# A COMPLETER : envisager au moins 3 commentaires en fonction du score obtenu
-
+// echo "wesh";
+ 
+// closeQuizForSession();
 #Supprimer le fichier de sauvegarde du quiz en cours
-# A COMPLETER
 
 ?>
 
@@ -37,8 +36,8 @@ $performance = ""; # A COMPLETER
 <body>
     <h1>Hello <?=$login?>, vous avez fini votre quiz !</h1>
 
-    <h3><!--  Réaliser ici un affichage du score, avec une petite phrase d'accompagnement, l'unité...  --></h3>
+    <h3>SCORE : <?=$scorePercentage;?>%</h3>
 
-    <p>C'est une performance <?=$performance?> !</p>
+    <p><?=$performance?></p>
 </body>
 </html>
