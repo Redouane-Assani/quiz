@@ -19,7 +19,7 @@ $performance = $scorePercentage < 31 ? "Tu n'es vraiment pas ouf ..." :
     ($scorePercentage < 100 ? "Tu es très bon !" : "WOW ! Excellent !"))); # A COMPLETER
 #Changer le commentaire selon la performance du joueur
 // echo "wesh";
-
+ 
 // closeQuizForSession();
 #Supprimer le fichier de sauvegarde du quiz en cours
 
