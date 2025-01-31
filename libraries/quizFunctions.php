@@ -216,6 +216,15 @@ function saveNewQuestionCorrectAnswer($answer, $saveFile){
     # A COMPLETER
     # Pour rappel le contenu du fichier csv est le suivant : numéro de question;bonne réponse;score
 
+    $contenue = getSaveFileContent($saveFile);
+    $numQuestion = $contenue[0] ;
+    $numQuestion += 1;
+    $score = $contenue[2];
+    
+    $file = fopen($saveFile, 'w'); 
+    fwrite($file, $numQuestion.";". $answer. ";". $score . "\n");
+    fclose($saveFile);
+
 }
 
 
