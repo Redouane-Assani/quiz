@@ -105,8 +105,21 @@ function isUserAdmin($login)
     # A COMPLETER
     # Rappel : les utilisateurs sont stockés dans le fichier "./login_data/logins.csv", 
     #et une nouvelle colonne a été ajoutée : elle indique s'ils sont "user" ou "admin"
-}
+   
+    $isValidId = false;
+    $ids = fopen("../login_data/logins.csv", "r"); 
 
+    while( ($line = fgetcsv($ids, null, ";") ) != false) { 
+        if ($_POST["login"] == $line[0]){
+            if($line[2] == "admin"){
+                $isValidId = true;
+                break;
+            }         
+        }
+    }
+    fclose($ids);
+    return $isValidId;
+}
 #----------------TACHE 3J : Compléter la fonction getUserList()------------
 
 /**
