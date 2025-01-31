@@ -105,7 +105,7 @@ function randomCapitalsQuestion(){
 function randomAlgebraQuestion(){
     $question = [];
 
-    $typesOfAlgebraQuestions = 2; # A modifier au fur et à mesure des fusions dans la branche principale (de plus en plus de questions dispo, jusqu'à 4)
+    $typesOfAlgebraQuestions = 3; # A modifier au fur et à mesure des fusions dans la branche principale (de plus en plus de questions dispo, jusqu'à 4)
     $randomChoice = rand(1,$typesOfAlgebraQuestions);
     switch ($randomChoice){
         case 1:
@@ -115,6 +115,10 @@ function randomAlgebraQuestion(){
             $question = divisionQuestion();
             # COMPLETER pour que la question soit obtenue par l'appel à la fonction que vous avez développée
             break;
+
+        case 3:
+            $question = additionQuestion();
+            break;
         #LORS DE LA REVISION DE CODE, AJOUTER D'AUTRES CASES AU BESOIN. S'ASSURER QUE LES FONCTIONS DEJA AJOUTEES PAR VOS CAMARADES SONT TJS DISPOS
     }
     return $question;
@@ -123,21 +127,25 @@ function randomAlgebraQuestion(){
 
 // ----------TACHE 3C : Créer une question proposant de trouver le résultat d'une addition ----------------------
 
+
 /**
  * Renvoie une question de type addition
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
 function additionQuestion(){
-    $question = [];
+    $question = [] ;
     $question[0] = "direct";
-
+    $nb1 = rand(1,20);
+    $nb2 = rand(25,69); 
+    $resultat = $nb1+$nb2;
     #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
 
     #Le tableau $question doit comporter deux autres champs :
         #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 + 5 = ..."
             # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
         #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 7)
-
+    $question[1] = "Compléter : $nb1+$nb2 = ...";
+    $question[2] = $resultat;
     return $question;
 }
 
