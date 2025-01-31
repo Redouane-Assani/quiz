@@ -109,6 +109,7 @@ function randomAlgebraQuestion(){
     $randomChoice = rand(1,$typesOfAlgebraQuestions);
     switch ($randomChoice){
         case 1:
+            $question = divisionQuestion();
             # COMPLETER pour que la question soit obtenue par l'appel à la fonction que vous avez développée
             break;
         #LORS DE LA REVISION DE CODE, AJOUTER D'AUTRES CASES AU BESOIN. S'ASSURER QUE LES FONCTIONS DEJA AJOUTEES PAR VOS CAMARADES SONT TJS DISPOS
@@ -190,7 +191,12 @@ function multiplicationQuestion(){
 function divisionQuestion(){
     $question = [];
     $question[0] = "direct";
+    $nb1=random_int(0, 10);
+    $nb2=random_int(1, 10);
+    $question[1] = "compléter : $nb1 / $nb2 = ...";
+    $question[2] = round($nb1 / $nb2);
     
+    return ($question);
     #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
 
     #Le tableau $question doit comporter deux autres champs :
@@ -199,7 +205,7 @@ function divisionQuestion(){
         #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 4)
     # ATTENTION : s'assurer que la réponse est toujours un NOMBRE ENTIER !
 
-    return $question;
+    
 }
 
 
