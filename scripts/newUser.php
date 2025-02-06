@@ -1,4 +1,5 @@
 <?php
+// TACHE 5D : ne charger la page que si l'utilisateur est ADMIN
 
 #---------------Tache 3I : Script réalisant la création d'un nouvel utilisateur
 

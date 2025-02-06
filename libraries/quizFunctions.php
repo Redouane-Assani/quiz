@@ -1,4 +1,15 @@
 <?php
+    /**
+     * ------------------TACHE 5O : Modifier la fonction displayNewQuestion pour :----------------------------
+     * - renommer la fonction en "displayQuestion"
+     * - ne plus demander de paramètre (modifier la signature !)
+     * - Vérifier grâce aux paramètres de session :
+     *          SI  le numéro de question est > 0 + l'utilisateur n'a pas répondu à la question en cours: 
+     *                  alors reposer la question (elle est stockée dans les différents paramètres de session)
+     *          SINON :
+     *                  poser une nouvelle question comme précédemment
+     * - Ne plus passer le "login" en champ caché dans le formulaire de réponse
+     */
 
 
 
@@ -265,6 +276,15 @@ function divisionQuestion()
 
 
 
+    /**
+     * ------------------TACHE 5N : Modifier la fonction saveNewQuestionCorrectAnswer pour :----------------------------
+     * - renommer la fonction en "saveNewQuestion"
+     * - demander 3 paramètres : $questionType, $question, $answer (modifier la signature !)
+     * - Modifier les paramètres de session suivants :
+     *      numéro de question à +1 ; question répondu à "false" ;
+     *      $questionType, $question, $answer seront passés aux paramètres de session adéquats
+     */
+
 
 
 // ----------TACHE 2F : Compléter la fonction saveNewQuestionCorrectAnswer ----------------------
@@ -294,6 +314,14 @@ function saveNewQuestionCorrectAnswer($answer, $saveFile)
 }
 
 
+
+    /**
+     * ------------------TACHE 5M : Supprimer la fonction getSaveFileContent----------------------------
+     */
+
+
+
+
 /**
  * Renvoie le contenu du fichier de sauvegarde
  * @param string $saveFile : le chemin du fichier de sauvegarde (./temp/quiz_login.csv)
@@ -307,6 +335,16 @@ function getSaveFileContent($saveFile)
     fclose($file);
     return ($contents);
 }
+
+
+
+
+    /**
+     * ------------------TACHE 5M : Modifier la fonction isQuizFinished----------------------------
+     * - utiliser les paramètres de session pour obtenir les informations
+     * - Ne plus demander de paramètres
+     */
+
 
 
 #------------TACHE 3A : Ecrire une fonction permettant de vérifier si la limite de questions du quiz est atteinte---------------

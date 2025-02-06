@@ -16,3 +16,5 @@ Afficher sur cette page l'ensemble des scores, en utilisant la fonction displayH
     
 </body>
 </html>
+
+<?php include('./partials/seeGlobals.php'); ?>

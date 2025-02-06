@@ -3,8 +3,11 @@
 Projet Quiz pour les étudiants de la salle 214
 
 Fichiers principaux :
+  * **admin.php** : page d'administration pour la gestion des utilisateurs
+  * **highScores.php** : page d'affichage du tableau des scores
   * **index.php** : page d'accueil
   * **quiz.php** : page autonome pour démarrer et suivre un quiz
+  * **quizEnd.php** : page d'affichage du score final et script de sauvegarde du score
 
 
 Répertoires :

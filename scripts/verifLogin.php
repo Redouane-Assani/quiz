@@ -1,6 +1,14 @@
 <?php
 
 
+/**
+ * ------------------TACHE 5A : utilisation des sessions pour l'authentification----------------------------
+ */
+
+
+// 5A : Demander à utiliser les sessions
+
+// 5A : Vérifier dans cette boucle si l'utilisateur est admin
 
 
 $login = ""; #Contiendra le login si l'identification est bonne
@@ -20,6 +28,26 @@ while( ($line = fgetcsv($ids, null, ";") ) != false) { #Chaque ligne du fichier 
 }
 fclose($ids);
 
+
+
+
+
+/**
+ * 5A : Revoir complètement cette partie du code.
+ * On n'utilise PLUS de fichier.
+ * A la place, les informations sont stockées dans $_SESSION.
+ * Informations à stocker et valeurs par défaut quand pertinent:
+ *      "authenticated" => "admin" ou "user"
+ *      "pseudo" => le login de l'utilisateur
+ *      "quizStarted" => "false"
+ *      "questionNumber" => 0
+ *      "questionWasAnswered" => "false"
+ *      "questionType" => ""
+ *      "question" => ""
+ *      "expectedAnswer" => ""
+ *      "score" => 0
+ *      "totalQuestions" => 5
+ */
 if ($isValidId == true) {
     #Si l'identification est bonne, création du fichier login.txt en mode écriture
         $loginFile = fopen("../temp/login.txt", "w");

@@ -1,4 +1,9 @@
 <?php
+
+
+// TACHE 5D : ne charger la page que si l'utilisateur est ADMIN
+
+
 require('./libraries/sessionFunctions.php');
 $login = getSessionLogin();
 
@@ -64,3 +69,5 @@ include('./partials/navbar.php');
 
 </body>
 </html>
+
+<?php include('./partials/seeGlobals.php'); ?>

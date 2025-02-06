@@ -1,3 +1,8 @@
+<?php
+/**
+ * ------------------TACHE 5B : Ajouter l'utilisation de session à cette page----------------------------
+ */
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,9 +28,18 @@
         </form>
 
 
+    <?php
+    /**
+     * ------------------TACHE 5F : Ajouter un message d'accueil personnalisé à l'utilisateur s'il est log----------------------------
+     */
+    ?>
+
+
     <!-- TACHE 4I : Ajouter une section affichant les 3 meilleurs scores -->
 
     <h3>Auteurs</h3>
     <a href="./collaborateurs/collabs.html">Découvrez les auteurs du Quiz !</a>
 </body>
 </html>
+
+<?php include('./partials/seeGlobals.php'); ?>

@@ -90,3 +90,4 @@ if (($login = getSessionLogin()) != false){
 
 </body>
 </html>
+<?php include('./partials/seeGlobals.php'); ?>

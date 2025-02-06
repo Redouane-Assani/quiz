@@ -1,5 +1,9 @@
 <?php
 
+// TACHE 5D : ne charger la page que si l'utilisateur est ADMIN
+
+
+
 // ---------------Tache 3K : Script supprimant un utilisateur
 
 #Ce script doit supprimer une la ligne correspondant à l'utilisateur dont le nom est obtenu par  $_GET["user"] 

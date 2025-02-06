@@ -1,5 +1,18 @@
 <?php
+// TACHE 5C : ne charger la page que si l'utilisateur est ADMIN ou USER
+
+
+
 require('./libraries/sessionFunctions.php');
+
+
+
+    /**
+     * ------------------TACHE 5Q : Modifier le script pour :----------------------------
+     * - Récupérer le score avec la bonne signature de fonction
+     * - Récupérer la limite de questions depuis le paramètre de session adéquat
+     */
+
 
 #----------------TACHE 3B : Compléter la page de résultat du Quiz------------------
 
@@ -60,3 +73,5 @@ $performance = $scorePercentage < 31 ? "Tu n'es vraiment pas ouf ..." :
 
 </body>
 </html>
+
+<?php include('./partials/seeGlobals.php'); ?>
