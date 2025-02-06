@@ -23,6 +23,13 @@ $performance = $scorePercentage < 31 ? "Tu n'es vraiment pas ouf ..." :
 // closeQuizForSession();
 #Supprimer le fichier de sauvegarde du quiz en cours
 
+
+
+// ---------------TACHE 4C : -----------------
+    //Réaliser l'insertion du score de l'utilisateur dans le tableau des scores
+
+
+
 ?>
 
 <!DOCTYPE html>
@@ -39,5 +46,17 @@ $performance = $scorePercentage < 31 ? "Tu n'es vraiment pas ouf ..." :
     <h3>SCORE : <?=$scorePercentage;?>%</h3>
 
     <p><?=$performance?></p>
+
+
+
+<!-- TACHE 4K : 
+ 
+    - Indiquer à l'utilisateur si c'est son meilleur score OU s'il a déjà fait mieux
+    - Afficher le tableau des scores, avec une mise en évidence du score de l'utilisateur
+
+-->
+
+
+
 </body>
 </html>

@@ -54,18 +54,20 @@ function displayNewQuestion($login)
             break;
     }
     #TACHE 2G : Utiliser la fonction adéquate pour sauvegarder la réponse attendue
+    saveNewQuestionCorrectAnswer($correctAnswer, $saveFile);
     ?>
         <h2>Question : </h2>
 
-        <h3><!-- TACHE 2G : Faire afficher la question (stockée dans $question)--></h3>
+        <h3><?=$question?> </h3>
 
-    <h4>Votre réponse : </h4>
+
+        <h4>Votre réponse : </h4>
     <?php
     #Affiche le formulaire de réponse selon le types de questions dont il s'agit (pour l'instant, seulement direct...)
-    switch ($questionType) {
+    switch($questionType){
         case "direct":
             ?>
-                <form method="GET" action="./scripts/validateAnswer.php">
+                <form method="GET" action="/scripts/validateAnswer.php">
                     <input type ="hidden" name ="login" value="<?=$login?>">
                     <input type ="text" name = "answer" placeholder="votre reponse"> 
                     <input type="submit" value="Valider" />
@@ -76,6 +78,7 @@ function displayNewQuestion($login)
         default:
             header("Location: index.php");
             break;
+            
     }
 }
 
@@ -165,6 +168,10 @@ function additionQuestion(){
 
     return $question;
 }
+//--------------------Tâche 4E : Modifier la fonction CI-DESSUS ------------------------
+    // De manière aléatoire, la question peut être de compléter A + B = ..... OU A + .... = C
+
+
 
 // ----------TACHE 3D : Créer une question proposant de trouver le résultat d'une soustraction ----------------------
 
@@ -198,6 +205,11 @@ function soustractionQuestion()
 
     return $question;
 }
+//--------------------Tâche 4F : Modifier la fonction CI-DESSUS ------------------------
+    // De manière aléatoire, la question peut être de compléter A - B = ..... OU A - .... = C OU .... - B = C
+
+
+
 
 
 // ----------TACHE 3E : Créer une question proposant de trouver le résultat d'une multiplication ----------------------
@@ -219,6 +231,12 @@ function multiplicationQuestion()
 
     return $question;
 }
+//--------------------Tâche 4G : Modifier la fonction CI-DESSUS ------------------------
+    // De manière aléatoire, la question peut être de compléter A x B = ..... OU A x .... = C
+
+
+
+
 
 
 // ----------TACHE 3F : Créer une question proposant de trouver le résultat d'une division ----------------------
@@ -241,6 +259,10 @@ function divisionQuestion()
 
     
 }
+//--------------------Tâche 4H : Modifier la fonction CI-DESSUS ------------------------
+    // De manière aléatoire, la question peut être de compléter A / B = ..... OU A / .... = C OU .... / B = C
+
+
 
 
 
@@ -296,6 +318,12 @@ function getSaveFileContent($saveFile)
  * @return bool true si la fin du quiz est atteinte ; false sinon
  */
 function isQuizFinished($login, $questionsLimit){
+    $file = "./temp/quiz_$login.csv";
+    $saveFileContent = getSaveFileContent($file);
+    $question = $saveFileContent[0];
+    $limit = ($question >= $questionsLimit);
+    
+    return $limit;
     #A COMPLETER
     #Rappel : le numéro de la dernière question posée est le premier champ du fichier ./temp/quiz_login.csv, avec "login" = identifiant de l'utilisateur
 }

@@ -1,0 +1,109 @@
+<?php
+
+// ---------------------------DESCRIPTION FICHIER HIGH SCORES--------------------------
+
+/**
+ * Localisé en :
+ *      login_data/highScores.csv
+ * Contient sur chaque ligne :
+ *      user;score
+ *          user : pseudo correspondant à ceux stockés dans logins.csv
+ *          score : entier entre 0 et 100 (score calculé en pourcentage)
+ */
+
+
+
+
+//-----------------------------TACHE 4A : Compléter la fonction getHighScores()-------------------------
+
+
+/**
+ * Renvoie un tableau contenant les scores par pseudo
+ * @return Array [pseudo] => score en pourcentage
+ */
+function getHighScores(){
+    $scoreArray = [];
+    
+    #A COMPLETER : 
+    # Remplir le tableau $scoreArray avec les scores des utilisateurs en valeur, indexés sur leurs pseudos (clés)
+
+    return $scoreArray;
+}
+
+
+
+
+//-----------------------------TACHE 4B : Compléter la fonction getHighScoresByDescendingOrder()-------------------------
+
+/**
+ * Renvoie un tableau contenant les scores par pseudo, trié dans l'ordre décroissant des scores
+ * @return Array [pseudo] => score en pourcentage
+ */
+function getHighScoresByDescendingScore(){
+
+    #A COMPLETER : Utiliser la fonction getHighScores() pour obtenir le tableau des scores
+    # Renvoyer ce tableau, trié par ordre décroissant de valeurs (scores)
+
+}
+
+
+
+
+
+//-----------------------------TACHE 4C : Compléter la fonction insertScoreIfHigher()-------------------------
+
+
+/**
+ * Insère le score de l'utilisateur.
+ * 
+ * Si l'utilisateur avait déjà un score, n'ajoute le score que s'il est meilleur
+ * @param string $login identifiant de l'utilisateur
+ * @param int $score le score en pourcentage
+ * @return bool true si le score a été ajouté ; false si l'utilisateur avait déjà un meilleur score
+ */
+function insertScoreIfHigher($login, $score){
+
+
+    
+    #A COMPLETER : Utiliser la fonction getHighScores() pour obtenir le tableau des scores
+        # - Vérifier si l'utilisateur a déjà un score (son pseudo est dans le tableau)
+        # - S'il n'y est pas, ajouté l'utilisateur et son score au fichier ./login_data/highScores.csv + return true
+        # - S'il y est :
+            # Si son score est moins bon que le précédent, return false
+            # Si son score est meilleur, le modifier dans le fichier (réécrire tout le fichier est le plus simple) + return true
+
+
+}
+
+
+
+
+//-----------------------------TACHE 4D : Compléter la fonction displayHighScores()-------------------------
+
+/**
+ * Affiche un tableau contenant les plus hauts scores, dans l'ordre décroissant
+ * @param int $scoresToDisplay (optional) Le nombre de scores à afficher (si laissé à 0, tous les scores sont affichés 
+ */
+function displayHighScores($scoresToDisplay = 0){
+    #A COMPLETER : Utiliser la fonction getHighScoresByDescendingScore() pour obtenir le tableau des scores par ordre décroissant
+
+    #Afficher ensuite un tableau HTML contenant dans une colonne les utilisateurs, dans l'autre leur score
+
+    #Si le paramètre $scoresToDisplay est différent de 0, interrompre l'affichage au niveau indiqué
+}
+
+
+
+//-----------------------------TACHE 4K : Compléter la fonction displayPlayerScoreAmongHighScores()-------------------------
+
+/**
+ * Affiche un tableau contenant les plus hauts scores, dans l'ordre décroissant
+ * @param string $login l'identifiant de l'utilisateur 
+ */
+function displayPlayerScoreAmongHighScores($userLogin){
+    #A COMPLETER : Utiliser la fonction getHighScoresByDescendingScore() pour obtenir le tableau des scores par ordre décroissant
+
+    #Afficher ensuite un tableau HTML contenant dans une colonne les utilisateurs, dans l'autre leur score
+
+    #A la ligne correspondant au login passé en paramètre, ajouter un style mettant en évidence le score (ex : color:red )
+}

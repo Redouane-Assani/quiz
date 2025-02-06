@@ -27,6 +27,12 @@ if (($login = getSessionLogin()) != false){
         if ($quizEnded) {
             header("Location: ./quizEnd.php?totalQuestions=$quizEnded");
         } else {
+            
+
+            // TACHE 4L : Ajouter ici un affichage indiquant à l'utilisateur à quel pourcentage du Quiz total correspond la question en cours
+
+
+
             displayNewQuestion($login);
         }
 
