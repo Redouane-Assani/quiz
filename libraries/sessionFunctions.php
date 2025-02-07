@@ -128,8 +128,15 @@ function isUserAdmin($login)
  */
 function getUserList()
 {
-    # A COMPLETER
-    # Rappel : les utilisateurs sont stocjés dans le fichier "./login_data/logins.csv",
+    $users = [];
+    $lines = file('./login_data/logins.csv');
+
+    foreach ($lines as $line) {
+        $userInfos = explode(";", $line);
+        $users[] = $userInfos[0];
+    }
+
+    return $users;
 }
 
 
