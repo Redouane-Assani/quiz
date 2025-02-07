@@ -8,5 +8,15 @@
     #- un champ "mdp" correspondant au mot de passe de l'utilisateur
     #- un champ "role", proposant deux valeurs : "user" ou "admin"
 
+$loginFile = fopen("../login_data/logins.csv", "a");
+$id = $_POST["login"];
+$mdp = $_POST["mdp"];
+$role = $_POST["role"];
+if($id != null && $mdp != null && ($role == "user" || $role == "admin")){
+    fwrite($loginFile, $id. ";" .$mdp. ";" .$role. "\n");
+}
+fclose($loginFile);
+header("Location: ../admin.php");
+
 # Après ajout de l'utlisateur au fichier logins.csv, vérifier qu'une nouvelle ligne est bien créée (\n)
 # Après création, renvoyer sur la page admin.php
