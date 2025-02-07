@@ -28,7 +28,7 @@ function getHighScores(){
     # Remplir le tableau $scoreArray avec les scores des utilisateurs en valeur, indexés sur leurs pseudos (clés)
     foreach ($scorefile as $line ){
         $scoreInfo = explode(";", $line);
-        $scoreArray["sio"] = 23;
+        $scoreArray[$scoreInfo[0]] = $scoreInfo[1] ;
 
     } 
     return $scoreArray;
