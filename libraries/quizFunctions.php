@@ -165,17 +165,24 @@ function randomAlgebraQuestion()
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
 function additionQuestion(){
+    $randomChoice = rand(1,2);
+
     $question = [];
     $question[0] = "direct";
-    $nb1 = rand(1,20);
-    $nb2 = rand(25,69); 
-    $resultat = $nb1+$nb2;
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
 
-    #Le tableau $question doit comporter deux autres champs :
-        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 + 5 = ..."
-            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
-        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 7)
+   
+    $nb1 = rand(1,20);
+    $nb2 = rand(25,$nb1 + 1); 
+    switch ($randomChoice){
+  
+  case 1 :
+   $question[1] ="Completer  : $nb1 + $nb2 = ";
+   $question [2]= $nb1 + $nb2;
+   case 2 :
+    $question[1] ="Completer  : $nb1 + .... = $nb2";
+    $question[2] =$nb2 - $nb1;
+    break;
+   }
 
     return $question;
 }
