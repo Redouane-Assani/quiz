@@ -35,6 +35,21 @@ include('./partials/navbar.php');
 
 -->
 
+    <form method="POST" action="./scripts/newUser.php">
+        <input type="text" name="id" placeholder="login utulisateur" required />
+        <input type="password" name="mdp" placeholder="mot de passe utulisateur" required  />
+        <legend> connecter en tant que :</legend>
+            <div>
+                <input type="radio" name="role" id="user" value="user">
+                <label for="user">Utulisateur</label>
+            </div>
+            <div>
+                <input type="radio" name="role" id="admin" value="admin">
+                <label for="admin">Admimistrateur</label>
+            </div>
+        <input type="submit" value="Valider" />
+    </form>
+
     <h1>Utilisateurs existants</h1>
 
 <!-- ----------------TACHE 3J :--------------------
