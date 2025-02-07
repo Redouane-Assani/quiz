@@ -23,10 +23,14 @@
  */
 function getHighScores(){
     $scoreArray = [];
-    
+    $scorefile=file('./login_data/highScores.csv');
     #A COMPLETER : 
     # Remplir le tableau $scoreArray avec les scores des utilisateurs en valeur, indexés sur leurs pseudos (clés)
+    foreach ($scorefile as $line ){
+        $scoreInfo = explode(";", $line);
+        $scoreArray["sio"] = 23;
 
+    } 
     return $scoreArray;
 }
 
