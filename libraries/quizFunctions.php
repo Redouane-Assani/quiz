@@ -101,7 +101,6 @@ function displayNewQuestion($login)
 function randomCapitalsQuestion()
 {
     # A COMPLETER
-    $file = fopen('./quiz_data/capitales.csv', 'r');
     $lines = file('./quiz_data/capitales.csv');
     $nbQuestions = count($lines);
     $i = 0;
