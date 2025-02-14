@@ -164,17 +164,21 @@ function randomAlgebraQuestion()
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
 function additionQuestion(){
+    $randomChoice = rand(1,2);
     $question = [];
     $question[0] = "direct";
     $nb1 = rand(1,20);
-    $nb2 = rand(25,69); 
-    $resultat = $nb1+$nb2;
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
+    $nb2 = rand(25,$nb1 + 1); 
 
-    #Le tableau $question doit comporter deux autres champs :
-        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 + 5 = ..."
-            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
-        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 7)
+    switch ($randomChoice){
+        case 1 :
+            $question[1] ="Compléter  : $nb1 + $nb2 = ";
+            $question [2]= $nb1 + $nb2;
+        case 2 :
+            $question[1] ="Compléter  : $nb1 + .... = $nb2";
+            $question[2] = $nb2 - $nb1;
+    break;
+   }
 
     return $question;
 }
@@ -227,18 +231,14 @@ function soustractionQuestion()
  * Renvoie une question de type multiplication
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
-function multiplicationQuestion()
-{
+function multiplicationQuestion(){
     $question = [];
     $question[0] = "direct";
-   
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
-
-    #Le tableau $question doit comporter deux autres champs :
-        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 * 5 = ..."
-            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
-        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 10)
-
+    $nba = rand(1,20);
+    $nbb = rand(2,10);
+    $nbc = $nba * $nbb;
+    $question [1] = "Compléter : $nba x $nbb = ......";
+    $question[2] = $nbc;
     return $question;
 }
 //--------------------Tâche 4G : Modifier la fonction CI-DESSUS ------------------------
@@ -254,20 +254,28 @@ function multiplicationQuestion()
  * Renvoie une question de type division
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
-function divisionQuestion()
-{
+function divisionQuestion(){
     $question = [];
     $question[0] = "direct";
+    $nba = rand(2,10);
+    $nbb = rand(2,20);
+    $nbc = $nba * $nbb;
+    $randomChoice = rand(1,3);
     
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
-
-    #Le tableau $question doit comporter deux autres champs :
-    #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 8 / 2 = ..."
-    # !!!!!!! 8 et 2 sont ici des exemples, ces nombres doivent être aléatoires !
-    #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 4)
-    # ATTENTION : s'assurer que la réponse est toujours un NOMBRE ENTIER !
-
+    switch ($randomChoice){  
+        case 1 :
+            $question[1] ="Compléter  : $nbc / $nbb = ";
+            $question[2] = $nba;
+        case 2 :
+            $question[1] ="Compléter  : $nbc /.... = $nba";
+            $question[2] = $nbb;
+        case 3 : 
+            $question[1] ="Compléter  : .... / $nba = $nbb";
+            $question[2] = $nbc;
+    break;
+       }
     
+    return $question;
 }
 //--------------------Tâche 4H : Modifier la fonction CI-DESSUS ------------------------
     // De manière aléatoire, la question peut être de compléter A / B = ..... OU A / .... = C OU .... / B = C
