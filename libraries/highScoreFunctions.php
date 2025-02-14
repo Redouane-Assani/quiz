@@ -48,8 +48,10 @@ function getHighScoresByDescendingScore(){
     #A COMPLETER : Utiliser la fonction getHighScores() pour obtenir le tableau des scores
     # Renvoyer ce tableau, trié par ordre décroissant de valeurs (scores)
 
+    $scoreArray = getHighScores();   
+    arsort($scoreArray);  
+    return $scoreArray;
 }
-
 
 
 
