@@ -39,7 +39,14 @@
 
     <h3>Auteurs</h3>
     <a href="./collaborateurs/collabs.html">Découvrez les auteurs du Quiz !</a>
+    <h4> TOP SCORES </h4>
+    <p> les trois meileurs scores sont : </p>
+    <?php
+        displayHighScores(3);
+    ?>
+
 </body>
 </html>
 
 <?php include('./partials/seeGlobals.php'); ?>
+<?php include('./libraries/highScoreFunctions.php'); ?>
