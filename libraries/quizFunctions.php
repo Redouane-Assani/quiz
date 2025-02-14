@@ -193,6 +193,7 @@ function soustractionQuestion()
 {
     $question = [];
     $question[0] = "direct";
+    $question[4];
 
     do {
         $grandNombre = rand(5, 30);
