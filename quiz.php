@@ -21,7 +21,8 @@ if (($login = getSessionLogin()) != false){
 
     if (sessionHasCurrentQuiz() == true) 
     {
-        $quizEnded = isQuizFinished($login, 5);
+        $maxQuestions = 5;
+        $quizEnded = isQuizFinished($login, $maxQuestions);
             #TACHE 2D : Si l'utilisateur a démarré un quiz, faire afficher les questions ici (voir fichier quizFunctions)
         # PENSER A IMPORTER LA BIBLIOTHEQUE quizFunctions ;)
         if ($quizEnded) {
@@ -31,7 +32,8 @@ if (($login = getSessionLogin()) != false){
 
             // TACHE 4L : Ajouter ici un affichage indiquant à l'utilisateur à quel pourcentage du Quiz total correspond la question en cours
 
-
+            $pourcentage = round( getSaveFileContent("./temp/quiz_$login.csv")[0]/$maxQuestions *100);
+            echo "<h3> Vous en etes à $pourcentage % du quiz. <h3>";
 
             displayNewQuestion($login);
         }
