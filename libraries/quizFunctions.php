@@ -232,18 +232,29 @@ function soustractionQuestion()
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
 function multiplicationQuestion(){
+    $randomChoice = rand(1,3);
     $question = [];
     $question[0] = "direct";
-    $nba = rand(1,20);
-    $nbb = rand(2,10);
-    $nbc = $nba * $nbb;
-    $question [1] = "Compléter : $nba x $nbb = ......";
-    $question[2] = $nbc;
+    $nb1 = rand(1,25);
+    $nb2 = rand(30,$nb1 * 1);
+    $nb3 = $nb1 * $nb2 ;
+    switch ($randomChoice){
+        case 1:
+        $question[1]="Compléter : $nb1 x $nb2 =...";
+        $question[2]= $nb3;
+        break;
+        case 2:
+        $question[1]="Compléter : $nb1 x ...= $nb3";
+        $question[2]=$nb2;
+        break;
+        case 3:
+        $question[1]="Compléter : ... x $nb2 = $nb3 ";
+        $question[2]=$nb1;
+        break;           
+    }
     return $question;
-}
-//--------------------Tâche 4G : Modifier la fonction CI-DESSUS ------------------------
-    // De manière aléatoire, la question peut être de compléter A x B = ..... OU A x .... = C
 
+}
 
 
 
