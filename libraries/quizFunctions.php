@@ -234,18 +234,14 @@ function soustractionQuestion()
  * Renvoie une question de type multiplication
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
-function multiplicationQuestion()
-{
+function multiplicationQuestion(){
     $question = [];
     $question[0] = "direct";
-   
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
-
-    #Le tableau $question doit comporter deux autres champs :
-        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 * 5 = ..."
-            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
-        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 10)
-
+    $nba = rand(1,20);
+    $nbb = rand(2,10);
+    $nbc = $nba * $nbb;
+    $question [1] = "Compléter : $nba x $nbb = ......";
+    $question[2] = $nbc;
     return $question;
 }
 //--------------------Tâche 4G : Modifier la fonction CI-DESSUS ------------------------
@@ -261,20 +257,15 @@ function multiplicationQuestion()
  * Renvoie une question de type division
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
-function divisionQuestion()
-{
+function divisionQuestion(){
     $question = [];
     $question[0] = "direct";
-    
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
-
-    #Le tableau $question doit comporter deux autres champs :
-    #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 8 / 2 = ..."
-    # !!!!!!! 8 et 2 sont ici des exemples, ces nombres doivent être aléatoires !
-    #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 4)
-    # ATTENTION : s'assurer que la réponse est toujours un NOMBRE ENTIER !
-
-    
+    $nba = rand(2,10);
+    $nbb = rand(2,20);
+    $nbc = $nba * $nbb;
+    $question [1] = "Compléter : $nbc / $nba = ......";
+    $question[2] = $nbb;
+    return $question;
 }
 //--------------------Tâche 4H : Modifier la fonction CI-DESSUS ------------------------
     // De manière aléatoire, la question peut être de compléter A / B = ..... OU A / .... = C OU .... / B = C
