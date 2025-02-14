@@ -165,21 +165,18 @@ function randomAlgebraQuestion()
  */
 function additionQuestion(){
     $randomChoice = rand(1,2);
-
     $question = [];
     $question[0] = "direct";
-
-   
     $nb1 = rand(1,20);
     $nb2 = rand(25,$nb1 + 1); 
+
     switch ($randomChoice){
-  
-  case 1 :
-   $question[1] ="Completer  : $nb1 + $nb2 = ";
-   $question [2]= $nb1 + $nb2;
-   case 2 :
-    $question[1] ="Completer  : $nb1 + .... = $nb2";
-    $question[2] =$nb2 - $nb1;
+        case 1 :
+            $question[1] ="Compléter  : $nb1 + $nb2 = ";
+            $question [2]= $nb1 + $nb2;
+        case 2 :
+            $question[1] ="Compléter  : $nb1 + .... = $nb2";
+            $question[2] = $nb2 - $nb1;
     break;
    }
 
@@ -263,8 +260,21 @@ function divisionQuestion(){
     $nba = rand(2,10);
     $nbb = rand(2,20);
     $nbc = $nba * $nbb;
-    $question [1] = "Compléter : $nbc / $nba = ......";
-    $question[2] = $nbb;
+    $randomChoice = rand(1,3);
+    
+    switch ($randomChoice){  
+        case 1 :
+            $question[1] ="Compléter  : $nbc / $nbb = ";
+            $question[2] = $nba;
+        case 2 :
+            $question[1] ="Compléter  : $nbc /.... = $nba";
+            $question[2] = $nbb;
+        case 3 : 
+            $question[1] ="Compléter  : .... / $nba = $nbb";
+            $question[2] = $nbc;
+    break;
+       }
+    
     return $question;
 }
 //--------------------Tâche 4H : Modifier la fonction CI-DESSUS ------------------------
