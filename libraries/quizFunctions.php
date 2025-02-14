@@ -11,7 +11,7 @@
      * - Ne plus passer le "login" en champ caché dans le formulaire de réponse
      */
 
-
+use LDAP\Result;
 
 // ----------TACHE 2G : Compléter la fonction displayNewQuestion ----------------------
 
@@ -191,18 +191,34 @@ function additionQuestion(){
  */
 function soustractionQuestion()
 {
-    $question = [];
+    $randomChoice = rand(1,3);
     $question[0] = "direct";
-    $question[4];
 
     do {
         $grandNombre = rand(5, 30);
         $petitNombre = rand(1, $grandNombre - 1);
     } while ($grandNombre - $petitNombre == 0);
 
-    $question[1] = "Compléter : $grandNombre - $petitNombre = ";
 
-    $question[2] = $grandNombre - $petitNombre;
+
+    $resultat = $grandNombre - $petitNombre;
+    
+    switch ($randomChoice){
+  
+        case 1 :
+         $question[1] ="Completer  : $grandNombre - $petitNombre = ...";
+         $question [2]= $resultat;
+        break;
+         case 2 :
+          $question[1] ="Completer  : $grandNombre - .... = $resultat";
+          $question[2] = $petitNombre;
+        break;
+          case 3 : 
+            $question[1] ="completer : ... - $petitNombre = $resultat";
+            $question[2] =$grandNombre;
+        break;
+         }
+      
 
     #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
 
