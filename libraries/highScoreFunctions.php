@@ -24,18 +24,16 @@
 function getHighScores()
 {
     $scoreArray = [];
-    $scorefile = file('./login_data/highScores.csv');
+    $scorefile=file('./login_data/highScores.csv');
     #A COMPLETER : 
     # Remplir le tableau $scoreArray avec les scores des utilisateurs en valeur, indexés sur leurs pseudos (clés)
-    foreach ($scorefile as $line) {
+    foreach ($scorefile as $line ){
         $scoreInfo = explode(";", $line);
-        $scoreArray[$scoreInfo[0]] = $scoreInfo[1];
-    }
+        $scoreArray[$scoreInfo[0]] = $scoreInfo[1] ;
+
+    } 
     return $scoreArray;
 }
-
-
-
 
 //-----------------------------TACHE 4B : Compléter la fonction getHighScoresByDescendingOrder()-------------------------
 
@@ -66,19 +64,47 @@ function getHighScoresByDescendingScore()
  * @param int $score le score en pourcentage
  * @return bool true si le score a été ajouté ; false si l'utilisateur avait déjà un meilleur score
  */
-function insertScoreIfHigher($login, $score)
-{
+function insertScoreIfHigher($login, $score){
+    $newHigherScore = false;
+    $find = false;
+    $scoresList = getHighScores();
+    $file = fopen("./login_data/highScores.csv", "r+");
 
+    foreach ($scoresList as $scorer => $points) {
+        if ($login == $scorer) {
+            $find = true;
+            
+            if ($score > $points) {
+                $newHigherScore = true;
+                $data = "$login;$score";
+                foreach ($scoresList as $scorer => $points) {
+                    $data;
+                    if ($login == $scorer) {
+                        $data = "$login;$score\n";
+                    } else {
+                        $data = "$scorer;$points";
+                    }
 
+                    fwrite($file, $data);
+                }
 
-    #A COMPLETER : Utiliser la fonction getHighScores() pour obtenir le tableau des scores
-    # - Vérifier si l'utilisateur a déjà un score (son pseudo est dans le tableau)
-    # - S'il n'y est pas, ajouté l'utilisateur et son score au fichier ./login_data/highScores.csv + return true
-    # - S'il y est :
-    # Si son score est moins bon que le précédent, return false
-    # Si son score est meilleur, le modifier dans le fichier (réécrire tout le fichier est le plus simple) + return true
+                fwrite($file, "");
+            }
+            
+            var_dump($find);
+            break;
+        }
+    }
 
+    if (!$find) {
+        $file = fopen("./login_data/highScores.csv", "a+");
+        $newHigherScore = true;
+        $data = "$login;$score\n";
+        fwrite($file, $data);
+    }
 
+    fclose($file);
+    return $newHigherScore;
 }
 
 
