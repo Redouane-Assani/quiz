@@ -42,6 +42,7 @@
     <h4> TOP SCORES </h4>
     <p> les trois meileurs scores sont : </p>
     <?php
+        include('./libraries/highScoreFunctions.php');
         displayHighScores(3);
     ?>
 
@@ -49,4 +50,4 @@
 </html>
 
 <?php include('./partials/seeGlobals.php'); ?>
-<?php include('./libraries/highScoreFunctions.php'); ?>
+
