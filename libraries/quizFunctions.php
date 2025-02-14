@@ -227,23 +227,30 @@ function soustractionQuestion()
  * Renvoie une question de type multiplication
  * @return Array [0] : type de question (direct), [1] : question, [2] : réponse attendue
  */
-function multiplicationQuestion()
-{
+function multiplicationQuestion(){
+    $randomChoice = rand(1,3);
     $question = [];
     $question[0] = "direct";
-   
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
-
-    #Le tableau $question doit comporter deux autres champs :
-        #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 2 * 5 = ..."
-            # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
-        #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 10)
-
+    $nb1 = rand(1,25);
+    $nb2 = rand(30,$nb1 * 1);
+    $nb3 = $nb1 * $nb2 ;
+    switch ($randomChoice){
+        case 1:
+        $question[1]="Compléter : $nb1 x $nb2 =...";
+        $question[2]= $nb3;
+        break;
+        case 2:
+        $question[1]="Compléter : $nb1 x ...= $nb3";
+        $question[2]=$nb2;
+        break;
+        case 3:
+        $question[1]="Compléter : ... x $nb2 = $nb3 ";
+        $question[2]=$nb1;
+        break;           
+    }
     return $question;
-}
-//--------------------Tâche 4G : Modifier la fonction CI-DESSUS ------------------------
-    // De manière aléatoire, la question peut être de compléter A x B = ..... OU A x .... = C
 
+}
 
 
 
