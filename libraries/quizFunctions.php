@@ -11,8 +11,6 @@
      * - Ne plus passer le "login" en champ caché dans le formulaire de réponse
      */
 
-
-
 // ----------TACHE 2G : Compléter la fonction displayNewQuestion ----------------------
 
 /**
@@ -195,7 +193,7 @@ function additionQuestion(){
  */
 function soustractionQuestion()
 {
-    $question = [];
+    $randomChoice = rand(1,3);
     $question[0] = "direct";
 
     do {
@@ -203,24 +201,31 @@ function soustractionQuestion()
         $petitNombre = rand(1, $grandNombre - 1);
     } while ($grandNombre - $petitNombre == 0);
 
-    $question[1] = "Compléter : $grandNombre - $petitNombre = ";
 
-    $question[2] = $grandNombre - $petitNombre;
 
-    #Cette fonction génère à chaque exécution une question ALEATOIRE. Utiliser à bon escient la fonction rand() !
+    $resultat = $grandNombre - $petitNombre;
+    
+    switch ($randomChoice){
+  
+        case 1 :
+         $question[1] ="Completer  : $grandNombre - $petitNombre = ...";
+         $question [2]= $resultat;
+        break;
+         case 2 :
+          $question[1] ="Completer  : $grandNombre - .... = $resultat";
+          $question[2] = $petitNombre;
+        break;
+          case 3 : 
+            $question[1] ="completer : ... - $petitNombre = $resultat";
+            $question[2] =$grandNombre;
+        break;
+         }
+      
 
-    #Le tableau $question doit comporter deux autres champs :
-    #$question[1] : Retourne la question sous forme d'une string, type : "Compléter : 5 - 2 = ..."
-    # !!!!!!! 2 et 5 sont ici des exemples, ces nombres doivent être aléatoires !
-    #$question[2] : Retourne un entier qui est la réponse correcte à la question (dans l'exemple ci-dessus, 7)
-    #ATTENTION : s'assurer que :
-    # On ne peut pas avoir de réponse négative (tjs faire Gd nb - petit nb)
-    # On ne peut pas avoir de réponse = à 0
-
+    
     return $question;
 }
-//--------------------Tâche 4F : Modifier la fonction CI-DESSUS ------------------------
-    // De manière aléatoire, la question peut être de compléter A - B = ..... OU A - .... = C OU .... - B = C
+
 
 
 
@@ -288,8 +293,7 @@ function divisionQuestion(){
     
     return $question;
 }
-//--------------------Tâche 4H : Modifier la fonction CI-DESSUS ------------------------
-    // De manière aléatoire, la question peut être de compléter A / B = ..... OU A / .... = C OU .... / B = C
+
 
 
 
@@ -366,7 +370,6 @@ function getSaveFileContent($saveFile)
 
 
 #------------TACHE 3A : Ecrire une fonction permettant de vérifier si la limite de questions du quiz est atteinte---------------
-
 /**
  * Renvoie true si la limite de question du quiz est atteinte
  * @param string $login : l'identifiant de l'utilisateur
@@ -380,6 +383,4 @@ function isQuizFinished($login, $questionsLimit){
     $limit = ($question >= $questionsLimit);
     
     return $limit;
-    #A COMPLETER
-    #Rappel : le numéro de la dernière question posée est le premier champ du fichier ./temp/quiz_login.csv, avec "login" = identifiant de l'utilisateur
 }
