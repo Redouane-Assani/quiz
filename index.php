@@ -1,7 +1,5 @@
 <?php
-/**
- * ------------------TACHE 5B : Ajouter l'utilisation de session à cette page----------------------------
- */
+ session_start();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,7 +16,7 @@
     <h1>Projet Quiz SIO</h1>
 
     <h3>Identification</h3>
-
+    
 
         
         <form method="POST" action="./scripts/verifLogin.php">
