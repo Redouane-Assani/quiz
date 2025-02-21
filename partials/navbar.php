@@ -7,7 +7,7 @@
     * ------------------TACHE 5E : N'afficher le lien vers "Administration" QUE si l'utilisateur est log comme admin----------------------------
     */
     ?>
-    <!-- TACHE 4J : Ajouter un lien hypertexte vers highScores.php -->
+        <a href="highScores.php"><ul>Meilleurs scores</ul></a>
 
     <a href="index.php"><ul>Accueil</ul></a>
     <ul><a href="quiz.php">Quiz</a></ul>

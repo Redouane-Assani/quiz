@@ -7,12 +7,13 @@
 </head>
 <body>
 
-<!-- TACHE 4J :
- 
-Ajouter la navbar à cette page
+<?php
+    require('partials/navbar.php') ;
+    require('libraries/highScoreFunctions.php');
 
-Afficher sur cette page l'ensemble des scores, en utilisant la fonction displayHighScores()
--->
+    displayHighScores();
+    ?>
+
     
 </body>
 </html>
