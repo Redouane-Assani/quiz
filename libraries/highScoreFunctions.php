@@ -159,4 +159,19 @@ function displayPlayerScoreAmongHighScores($userLogin)
     #Afficher ensuite un tableau HTML contenant dans une colonne les utilisateurs, dans l'autre leur score
 
     #A la ligne correspondant au login passé en paramètre, ajouter un style mettant en évidence le score (ex : color:red )
+
+    $highScores = getHighScoresByDescendingScore();
+
+    echo '<table>';
+    echo '<tr><th>Pseudo</th><th>Score</th></tr>';
+
+    foreach ($highScores as $pseudo => $score) {
+        if($pseudo == $userLogin) {
+            echo "<tr style='color:#C7050E'><td>{$pseudo}</td><td>{$score}%</td></tr>";
+        } else {
+            echo "<tr><td>{$pseudo}</td><td>{$score}%</td></tr>";
+    
+        }
+    }
+    echo '</table>';
 }
