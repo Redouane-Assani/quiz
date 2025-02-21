@@ -159,27 +159,13 @@ function getUserList()
 }
 
 
-    /**
-     * ------------------TACHE 5L : Modifier la fonction getScore pour :----------------------------
-     * - utiliser $_SESSION["score"]
-     * - Ne plus utiliser de paramètre
-     */
-
-
-#----------------TACHE 3B : Compléter la fonction getScore------------
 
 /**
  * Renvoie le score de l'utilisateur
- * @param string $login : identifiant de l'utilisateur
  * @return int $score : le score de l'utilisateur
  */
-function getScore($login)
+function getScore()
 {
-    require_once('./libraries/quizFunctions.php');
-    $file = "./temp/quiz_$login.csv";
-    $saveFileContent = getSaveFileContent($file);
-    $score = $saveFileContent[2];
-    return $score;
-    #A COMPLETER
-    # Rappel : pour l'utilisateur "bob", le score est stocké dans le 3e champ du fichier ./temp/quiz_bob.csv
+    return  $_SESSION["score"];
 }
+
