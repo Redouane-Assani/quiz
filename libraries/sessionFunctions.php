@@ -50,16 +50,12 @@ function startQuizForSession()
  */
 function sessionHasCurrentQuiz()
 {
-    # A COMPLETER
-    # Utiliser la fonction getSessionLogin() à bon escient !
-    $login = getSessionLogin();
-    $existe = file_exists("./temp/quiz_$login.csv");
-    if($existe == true){
+    if($_SESSION["quizStarted"] == "true"){
         return true;
-    } else {
+    } 
+    else {
         return false;
     }
-
 }
 
 
