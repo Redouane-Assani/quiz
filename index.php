@@ -32,6 +32,18 @@
     /**
      * ------------------TACHE 5F : Ajouter un message d'accueil personnalisé à l'utilisateur s'il est log----------------------------
      */
+
+
+
+
+    
+    // Vérifiez si l'utilisateur est connecté
+    if($_SESSION['pseudo'] != null) {
+        $username = $_SESSION['pseudo'];
+        echo "Bienvenue, $username !";
+    } 
+       
+ 
     ?>
 
 
