@@ -10,6 +10,7 @@
     if($_SESSION['authenticated'] == 'admin'){
         echo '<a href="admin.php"><ul>Admin</ul></a>';
     }
+
     ?>
     <!-- TACHE 4J : Ajouter un lien hypertexte vers highScores.php -->
 
