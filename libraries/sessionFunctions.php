@@ -99,21 +99,13 @@ function closeQuizForSession()
 function getSessionLogin()
 {
 
-    $session = './temp/login.txt';
-
-    if (file_exists($session)) {
-        $login = file_get_contents($session);
-
-        if ($login) {
-            return ($login);
-        } else {
-            return False;
-        }
-    } else {
+    if ($_SESSION["pseudo"] != null) {
+         return ($_SESSION["pseudo"]);
+    } 
+    else {
         return False;
-    }
+      }
 }
-
     /**
      * ------------------TACHE 5K : Modifier la fonction isUserAdmin pour :----------------------------
      *  - Utiliser $_SESSION["authenticated"]
