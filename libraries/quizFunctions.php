@@ -1,85 +1,120 @@
 <?php
-    /**
-     * ------------------TACHE 5O : Modifier la fonction displayNewQuestion pour :----------------------------
-     * - renommer la fonction en "displayQuestion"
-     * - ne plus demander de paramètre (modifier la signature !)
-     * - Vérifier grâce aux paramètres de session :
-     *          SI  le numéro de question est > 0 + l'utilisateur n'a pas répondu à la question en cours: 
-     *                  alors reposer la question (elle est stockée dans les différents paramètres de session)
-     *          SINON :
-     *                  poser une nouvelle question comme précédemment
-     * - Ne plus passer le "login" en champ caché dans le formulaire de réponse
-     */
+/**
+ * Affiche le résultat de la dernière question, selon que la réponse ait été bonne ou non
+ */
+function displayLastQuestionResult(){
+    // -------------------------------6D------------------------------------
+    if ($_SESSION["questionWasAnswered"] == "true"){
+        $question = "";
+        $correctAnswer = "";
+        switch($_SESSION["questionType"]){
+            case 'direct':
+                // Affecter à $question et $correctAnswer les valeurs adéquates, stockées dans la session
+                break;
+            case 'qcm-texte':
+                require_once('classes/qcmTexte.php');
+                require_once('libraries/databaseFunctions.php');
+                $qcm = GetQcmTexteById($_SESSION["question"]);
+                $question = $qcm->getQuestion();
+                $correctAnswer = $qcm->getGoodAnswer();
+                break;
+            default:
+                return;
+        }            
+        if ($_GET["answer"] == $_SESSION["expectedAnswer"]){
+?>
+           <!-- Afficher un message de félicitations rappelant la question et la réponse donnée -->
+<?php
+        } else {
+?>
+            <!-- Afficher un message indiquant l'erreur, rappelant la question et donnant la bonne réponse -->
+<?php
 
-// ----------TACHE 2G : Compléter la fonction displayNewQuestion ----------------------
+        }
+    }
+}
+
+
 
 /**
- * Affiche une nouvelle question pour le quiz de l'utilisateur passé en login
- * @param string $login
+ * SI l'utilisateur n'a pas répondu a la dernière question posée, la repose (cas d'une déconnexion...)
  * 
- * Génère une question de type aléatoire parmi ceux disponibles
+ * Si l'utilisateur a répondu à la dernière question, en génère une nouvelle aléatoirement parmi les types de questions disponibles
  */
-function displayNewQuestion($login)
-{
-    $saveFile = "./temp/quiz_$login.csv";
-    #Variables qui seront utilisées quel que soit le type de questions
+function displayQuestion(){
+    require_once('classes/qcmTexte.php');
+    require_once('libraries/databaseFunctions.php');
+
     $questionType = "";
     $question = "";
     $correctAnswer = "";
 
+    if ($_SESSION["questionWasAnswered"] == "false" && $_SESSION["questionNumber"] != 0){
 
-    # -------------------------------------TACHE 3L : ---------------------------------
-    // Permettre la sélection d'un type aléatoire de questions entre algèbre et géographie !
+        // Si une question posée n'a pas encore été répondue par l'utilisateur
 
-    $randomQuestion = [];
+        $questionType = $_SESSION["questionType"];
+        $question = $_SESSION["question"];
+        $correctAnswer = $_SESSION["expectedAnswer"];
 
-    $nbaleatoire = rand(1,2);
+    } else {
 
-    switch($nbaleatoire){
-        case 1:
-            $randomQuestion = randomCapitalsQuestion();
-            break;
-        case 2:    
-            $randomQuestion = randomAlgebraQuestion(); 
-            break;
+        // Si l'utilisateur a bien répondu à la dernière question, nouvelle question
 
+
+        #---------------------------6B----------------------------------
+
+        $typesOfQuestions = ['CG', 'CITIES', 'MATHS'];
+        $randomChoice = $typesOfQuestions[array_rand($typesOfQuestions)];
+        switch($randomChoice){  
+            case 'CG':
+                $randomQuestion = randomQcmTexteQuestion('CG');
+                break;
+            case 'CITIES':
+                $randomQuestion = randomCapitalsQuestion();
+                break;
+            case 'MATHS':
+                $randomQuestion = randomAlgebraQuestion();
+                break;
+            default:
+                $randomQuestion = randomAlgebraQuestion();
+                break;
+        }
+    
+        $questionType = $randomQuestion[0];
+    
+        switch($questionType){
+            case "qcm-texte":
+                $question = $randomQuestion[1]->getDatabaseId(); #Dans le cas d'une question QCM, on stocke dans $question l'ID de la question dans la BDD
+            #-------------------------------6B------------------------
+            case "direct":
+                $question = $randomQuestion[1];
+                $correctAnswer = $randomQuestion[2];
+                break;
+            default:
+                header("Location: index.php");
+                break;
+        }
+        saveNewQuestion($questionType, $question, $correctAnswer);
 
     }
-
-    #Tache 2 : Pour l'instant, seulement ce type de question, mais d'autres viendront
-   
-
-
-
-    $questionType = $randomQuestion[0];
-
-    switch ($questionType) {
-        case "direct":
-            $question=$randomQuestion[1];
-            $correctAnswer=$randomQuestion[2];
-            break;
-        default:
-            header("Location: index.php");
-            break;
-    }
-    #TACHE 2G : Utiliser la fonction adéquate pour sauvegarder la réponse attendue
-    saveNewQuestionCorrectAnswer($correctAnswer, $saveFile);
     ?>
         <h2>Question : </h2>
-
-        <h3><?=$question?> </h3>
-
-
-        <h4>Votre réponse : </h4>
     <?php
-    #Affiche le formulaire de réponse selon le types de questions dont il s'agit (pour l'instant, seulement direct...)
-    switch($questionType){
+
+    switch($questionType){        
+        case "qcm-texte":
+            $qcm = GetQcmTexteById($question); #On obtient l'objet QCM texte correspondant à $question = ID dans la BDD       
+        #-------------------------------6B------------------------
+            break;
+
         case "direct":
             ?>
-                <form method="GET" action="/scripts/validateAnswer.php">
-                    <input type ="hidden" name ="login" value="<?=$login?>">
-                    <input type ="text" name = "answer" placeholder="votre reponse"> 
-                    <input type="submit" value="Valider" />
+                <h3><?=$question?></h3>
+                <h4>Votre réponse : </h4>
+                <form action="scripts/validateAnswer.php" method="GET">
+                    <input type="text" name="answer" required>
+                    <input type="submit" value="Valider">
                 </form>
             <?php
             break;
@@ -90,6 +125,24 @@ function displayNewQuestion($login)
             
     }
 }
+
+
+
+/**
+ * Renvoie sous la forme d'un tableau une question aléatoire de type QCM Texte du type indiqué
+ * @return Array [0] : type de question (qcm-texte), [1] : objet qcmTexte
+ */
+function randomQcmTexteQuestion(string $questionFamily){
+    require_once('./libraries/databaseFunctions.php');
+    require_once('./classes/qcmTexte.php');
+    #---------------------------6C--------------------------
+        //utiliser une fonction de la base de données pour obtenir l'ensemble des IDs des questions du type sélectionné
+        //Tirer un ID au hasard
+        //Créer l'objet $randomQcm correspondant à cet ID
+    return ['qcm-texte', $randomQcm];
+}
+
+
 
 
 /**

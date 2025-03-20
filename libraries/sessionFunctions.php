@@ -159,6 +159,7 @@ function isUserAdmin($login)
  */
 function getUserList()
 {
+    // -------------6F-----------------
     $users = [];
     $lines = file('./login_data/logins.csv');
 

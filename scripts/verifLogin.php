@@ -11,6 +11,11 @@
 // 5A : Vérifier dans cette boucle si l'utilisateur est admin
 
 
+
+
+//------------------------6E--------------------------
+
+
 $login = ""; #Contiendra le login si l'identification est bonne
 $isValidId = false; #Booléen pour savoir si l'identification est bonne
 $ids = fopen("../login_data/logins.csv", "r"); #Ouverture du fichier contenant les logins, en mode lecture

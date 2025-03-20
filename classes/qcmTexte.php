@@ -1,0 +1,83 @@
+<?php
+
+/**
+ * Classe destinée à contenir tous les éléments constitutifs d'une fonction type QCM basée sur du texte
+ * @method displayQuestion()  utilise les propriétés de l'objet pour afficher la question 
+ * @method displayAnswerForm() utilise les propriétés de l'objet pour afficher un formulaire de réponse
+ * @method getDatabaseId() retourne l'identifiant de la question dans la BDD
+ * @method getGoodAnswer()  retourne la bonne réponse
+ * @method getQuestion() retourne la question sous forme d'une chaine de caractères
+ */
+class qcmTexte
+{
+    /**
+     * Constructeur de la classe qcmTexte
+     */
+    public function __construct(
+        private int $databaseId,
+        private string $question, 
+        private string $answerA, 
+        private string $answerB, 
+        private string $answerC, 
+        private string $answerD, 
+        private string $goodAnswer) {}
+
+    /**
+     * Affiche la question
+     */
+    public function displayQuestion()
+    {
+        echo $this->question;
+        
+    }
+
+    /**
+     * Affiche un questionnaire à choix multiple associé aux réponses possibles
+     */
+    public function displayAnswerForm()
+    {
+        #----------------------6A-----------------------
+        echo '
+        <form action="..." method="GET"> 
+            <fieldset>
+                <legend>Choisissez une réponse :</legend>
+                <div>
+                    <input type="radio" id="answerA" name="answer" value="a"/>
+                    <label for="answerA">'.$this->answerA.'</label>
+                </div>
+                ...
+            </fieldset>
+            <input type="submit" value="Valider" />
+        </form>';
+    }
+
+
+    /**
+     * @return int l'id de la question correspondante dans la base de données
+     */
+    public function getDatabaseId()
+    {
+        #-----------------------------6A-----------------------
+    }
+
+
+    /**
+     * @return string la bonne réponse de cet objet
+     */
+    public function getGoodAnswer()
+    {
+        return $this->goodAnswer;
+    }
+
+    /**
+     * Renvoie la question
+     */
+    public function getQuestion()
+    {
+        #-----------------------------6D-----------------------
+        
+    }
+
+
+
+}
