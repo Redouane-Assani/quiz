@@ -14,22 +14,18 @@
 #----------------TACHE 2A : Compléter la fonction startQuizForSession-------------------
 
 /**
- * Créée le fichier de sauvegarde du Quiz pour la session en cours.
- * 
- * La session est déterminée par lecture du fichier ./temp/login.txt
- * 
- * Si l'utilisateur n'est pas authentifié, renvoie à la page d'accueil.
- * 
- * S'il est authentifié, création d'un fichier utilisant le login de la personne, format ./temp/quiz_login.csv. Ce fichier contiendra "0;0;0\n".Puis la fonction recharge la page quiz.php
+ * Passe $_SESSION["quizStarted"] à "true", indiquant qu'un Quiz est démarré pour l'utilisateur
+ * @param $nbQuestions le nombre de questions souhaité par l'utilisateur (minimum 4)
  */
-function startQuizForSession()
+function startQuizForSession($nbQuestions)
 {
-    $login = getSessionLogin();
-
-    if ($login != false) {
-        $file = fopen("./temp/quiz_$login.csv", 'w');
-        fwrite($file, "0;0;0\n");
-        fclose($file);
+    if ($_SESSION["authenticated"] != null ) {
+        $_SESSION["quizStarted"] = "true";
+        if ($nbQuestions <= 4) {
+            $_SESSION["totalQuestions"] = $nbQuestions;
+        } else {
+            $_SESSION["totalQuestions"] = 4;
+        }
         header("Location: quiz.php");
     } else {
         header("Location: index.php");
@@ -50,16 +46,12 @@ function startQuizForSession()
  */
 function sessionHasCurrentQuiz()
 {
-    # A COMPLETER
-    # Utiliser la fonction getSessionLogin() à bon escient !
-    $login = getSessionLogin();
-    $existe = file_exists("./temp/quiz_$login.csv");
-    if($existe == true){
+    if($_SESSION["quizStarted"] == "true"){
         return true;
-    } else {
+    } 
+    else {
         return false;
     }
-
 }
 
 
@@ -81,12 +73,15 @@ function closeQuizForSession()
     # A COMPLETER
     # Supprimer la sauvegarde du quiz revient à supprimer, si l'utilisateur enregistré est "bob", le fichier ./temp/quiz_bob.csv 
     # Utiliser donc à bon escient la fonction ci-dessous getSessionLogin() !
-    $session = getSessionLogin();
-    
-    if ($session) {
-        unlink("./temp/quiz_$session.csv");
-        return true;
-    } else return false;
+   
+    $_SESSION['quizStarted'] = 'false';
+    $_SESSION['questionNumber'] = 0;
+    $_SESSION['questionWasAnswered'] = 'false';
+    $_SESSION['questionType'] = "";
+    $_SESSION['question'] = "";
+    $_SESSION['expectedAnswer'] = "";
+    $_SESSION['score'] = 0;
+    $_SESSION['totalQuestions'] = 0;
 }
 
 
@@ -103,21 +98,13 @@ function closeQuizForSession()
 function getSessionLogin()
 {
 
-    $session = './temp/login.txt';
-
-    if (file_exists($session)) {
-        $login = file_get_contents($session);
-
-        if ($login) {
-            return ($login);
-        } else {
-            return False;
-        }
-    } else {
+    if ($_SESSION["pseudo"] != null) {
+         return ($_SESSION["pseudo"]);
+    } 
+    else {
         return False;
-    }
+      }
 }
-
     /**
      * ------------------TACHE 5K : Modifier la fonction isUserAdmin pour :----------------------------
      *  - Utiliser $_SESSION["authenticated"]
@@ -131,25 +118,19 @@ function getSessionLogin()
  * @param string $login : identifiant de l'utilisateur
  * @return bool true si admin ; false si simple user
  */
-function isUserAdmin($login)
+
+function isUserAdmin()
 {
     # A COMPLETER
     # Rappel : les utilisateurs sont stockés dans le fichier "./login_data/logins.csv", 
     #et une nouvelle colonne a été ajoutée : elle indique s'ils sont "user" ou "admin"
    
-    $isValidId = false;
-    $ids = fopen("../login_data/logins.csv", "r"); 
-
-    while( ($line = fgetcsv($ids, null, ";") ) != false) { 
-        if ($_POST["login"] == $line[0]){
-            if($line[2] == "admin"){
-                $isValidId = true;
-                break;
-            }         
-        }
+    if($_SESSION['authenticated'] == 'admin'){
+        return true;
     }
-    fclose($ids);
-    return $isValidId;
+    else{
+        return false;
+    }
 }
 #----------------TACHE 3J : Compléter la fonction getUserList()------------
 
@@ -172,27 +153,13 @@ function getUserList()
 }
 
 
-    /**
-     * ------------------TACHE 5L : Modifier la fonction getScore pour :----------------------------
-     * - utiliser $_SESSION["score"]
-     * - Ne plus utiliser de paramètre
-     */
-
-
-#----------------TACHE 3B : Compléter la fonction getScore------------
 
 /**
  * Renvoie le score de l'utilisateur
- * @param string $login : identifiant de l'utilisateur
  * @return int $score : le score de l'utilisateur
  */
-function getScore($login)
+function getScore()
 {
-    require_once('./libraries/quizFunctions.php');
-    $file = "./temp/quiz_$login.csv";
-    $saveFileContent = getSaveFileContent($file);
-    $score = $saveFileContent[2];
-    return $score;
-    #A COMPLETER
-    # Rappel : pour l'utilisateur "bob", le score est stocké dans le 3e champ du fichier ./temp/quiz_bob.csv
+    return  $_SESSION["score"];
 }
+

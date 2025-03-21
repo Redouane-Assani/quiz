@@ -154,24 +154,29 @@ function displayHighScores($scoresToDisplay = 0)
  */
 function displayPlayerScoreAmongHighScores($userLogin)
 {
-    #A COMPLETER : Utiliser la fonction getHighScoresByDescendingScore() pour obtenir le tableau des scores par ordre décroissant
+    $scoreArray = getHighScoresByDescendingScore();
 
-    #Afficher ensuite un tableau HTML contenant dans une colonne les utilisateurs, dans l'autre leur score
-
-    #A la ligne correspondant au login passé en paramètre, ajouter un style mettant en évidence le score (ex : color:red )
-
-    $highScores = getHighScoresByDescendingScore();
-
-    echo '<table>';
-    echo '<tr><th>Pseudo</th><th>Score</th></tr>';
-
-    foreach ($highScores as $pseudo => $score) {
-        if($pseudo == $userLogin) {
-            echo "<tr style='color:#C7050E'><td>{$pseudo}</td><td>{$score}%</td></tr>";
-        } else {
-            echo "<tr><td>{$pseudo}</td><td>{$score}%</td></tr>";
-    
+    ?>
+        <table>
+    <?php
+    foreach($scoreArray as $login => $score) {
+        if ($login == $userLogin){
+    ?>
+            <tr style="color:red">
+                <td><?=$login?></td>
+                <td><?=$score?></td>
+            </tr>
+    <?php
+        } else {       
+    ?>
+            <tr>
+                <td><?=$login?></td>
+                <td><?=$score?></td>
+            </tr>
+    <?php
         }
     }
-    echo '</table>';
-}
+    ?>
+        </table>
+    <?php
+    }

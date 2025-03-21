@@ -360,79 +360,37 @@ function divisionQuestion(){
      *      $questionType, $question, $answer seront passés aux paramètres de session adéquats
      */
 
-
-
-// ----------TACHE 2F : Compléter la fonction saveNewQuestionCorrectAnswer ----------------------
-
 /**
  * Sauvegarde la bonne réponse d'une nouvelle question
+ * @param string $questionType : le type de question
  * @param string $answer : la réponse attendue
  * @param string $saveFile : le chemin du fichier de sauvegarde (./temp/quiz_login.csv)
  * 
  * Incrémente de 1 le numéro de la question(premier champ), et sauvegarde la bonne réponse (2e champ). Le 3e champ reste inchangé
  */
-function saveNewQuestionCorrectAnswer($answer, $saveFile)
-{
-
-    # A COMPLETER
-    # Pour rappel le contenu du fichier csv est le suivant : numéro de question;bonne réponse;score
-
-    $contenue = getSaveFileContent($saveFile);
-    $numQuestion = $contenue[0] ;
+function saveNewQuestion($questionType, $question, $answer) {
+    $numQuestion = $_SESSION["questionNumber"];
     $numQuestion += 1;
-    $score = $contenue[2];
-    
-    $file = fopen($saveFile, 'w'); 
-    fwrite($file, $numQuestion.";". $answer. ";". $score . "\n");
-    fclose($saveFile);
 
+    $_SESSION["questionType"] = $questionType;
+    $_SESSION["question"] = $question;
+    $_SESSION["expectedAnswer"] = $answer;
 }
-
-
-
-    /**
-     * ------------------TACHE 5M : Supprimer la fonction getSaveFileContent----------------------------
-     */
-
-
-
-
-/**
- * Renvoie le contenu du fichier de sauvegarde
- * @param string $saveFile : le chemin du fichier de sauvegarde (./temp/quiz_login.csv)
- * @return Array $contents : [0]: numéro de dernière question ; [1]: réponse correcte de la dernière question ; [2]: score
- */
-function getSaveFileContent($saveFile)
-{
-
-    $file = fopen($saveFile, 'r');
-    $contents = fgetcsv($file, null, ";");
-    fclose($file);
-    return ($contents);
-}
-
-
-
 
     /**
      * ------------------TACHE 5M : Modifier la fonction isQuizFinished----------------------------
      * - utiliser les paramètres de session pour obtenir les informations
      * - Ne plus demander de paramètres
      */
-
-
-
-#------------TACHE 3A : Ecrire une fonction permettant de vérifier si la limite de questions du quiz est atteinte---------------
 /**
  * Renvoie true si la limite de question du quiz est atteinte
  * @param string $login : l'identifiant de l'utilisateur
  * @param int $questionsLimit : Le nombre total de questions pour cette session de quiz
  * @return bool true si la fin du quiz est atteinte ; false sinon
  */
-function isQuizFinished($login, $questionsLimit){
-    $file = "./temp/quiz_$login.csv";
-    $saveFileContent = getSaveFileContent($file);
-    $question = $saveFileContent[0];
+function isQuizFinished() {
+    $question = $_SESSION['questionNumber'];
+    $questionsLimit = $_SESSION['totalQuestions'];
     $limit = ($question >= $questionsLimit);
     
     return $limit;

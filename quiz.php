@@ -1,5 +1,6 @@
 <?php
 require('./partials/verifyUser.php');
+require('./partials/verifyUser.php');
 require('./libraries/sessionFunctions.php');
 require('./libraries/quizFunctions.php');
 ?>
@@ -12,6 +13,7 @@ require('./libraries/quizFunctions.php');
 </head>
 <body>
 <?php
+include('./partials/navbar.php');
 include('./partials/navbar.php');
 #Page principale du quiz
 
@@ -40,15 +42,27 @@ include('./partials/navbar.php');
         if ($_GET["startQuiz"] == "yes"){
             //Lancement du quiz avec le nb de questions demandé par l'utilisateur
             startQuizForSession($_GET["nbQuestions"]);
+            //Lancement du quiz avec le nb de questions demandé par l'utilisateur
+            startQuizForSession($_GET["nbQuestions"]);
         } else {
+            header("Location: index.php");
             header("Location: index.php");
         }
 
     } 
     // S'il n'y a pas de quiz, on propose d'en commencer un
     else 
+    // S'il n'y a pas de quiz, on propose d'en commencer un
+    else 
     {
         ?>
+
+            <form action="quiz.php" method="GET">
+                <input type="hidden" name="startQuiz" value="yes">
+                <label for="nbQuestions">Choisissez le nombre de questions du Quiz : </label>
+                <input type="number" name="nbQuestions" id="nbQuestions" value ="5" >
+                <input type="submit" value="Démarrer un Quiz">
+            </form>
 
             <form action="quiz.php" method="GET">
                 <input type="hidden" name="startQuiz" value="yes">
@@ -63,5 +77,6 @@ include('./partials/navbar.php');
 
 </body>
 </html>
+
 
 <?php include('./partials/seeGlobals.php'); ?>

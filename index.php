@@ -1,7 +1,5 @@
 <?php
-/**
- * ------------------TACHE 5B : Ajouter l'utilisation de session à cette page----------------------------
- */
+ session_start();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,7 +16,7 @@
     <h1>Projet Quiz SIO</h1>
 
     <h3>Identification</h3>
-
+    
 
         
         <form method="POST" action="./scripts/verifLogin.php">
@@ -29,9 +27,13 @@
 
 
     <?php
-    /**
-     * ------------------TACHE 5F : Ajouter un message d'accueil personnalisé à l'utilisateur s'il est log----------------------------
-     */
+       
+    // Vérifiez si l'utilisateur est connecté
+    if($_SESSION['pseudo'] != null) {
+        $username = $_SESSION['pseudo'];
+        echo "Bienvenue, $username !";
+    }        
+ 
     ?>
 
 

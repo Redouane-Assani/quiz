@@ -6,12 +6,17 @@
     /**
     * ------------------TACHE 5E : N'afficher le lien vers "Administration" QUE si l'utilisateur est log comme admin----------------------------
     */
+    session_start();
+    if($_SESSION['authenticated'] == 'admin'){
+        echo '<a href="admin.php"><ul>Admin</ul></a>';
+    }
+
     ?>
         <a href="highScores.php"><ul>Meilleurs scores</ul></a>
 
     <a href="index.php"><ul>Accueil</ul></a>
     <ul><a href="quiz.php">Quiz</a></ul>
-    <a href="admin.php"><ul>Admin</ul></a>
+    <!-- <a href="admin.php"><ul>Admin</ul></a> -->
 </nav>
 <br>
 <br>
