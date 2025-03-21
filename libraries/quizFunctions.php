@@ -63,7 +63,7 @@ function displayNewQuestion($login)
             break;
     }
     #TACHE 2G : Utiliser la fonction adéquate pour sauvegarder la réponse attendue
-    saveNewQuestionCorrectAnswer($correctAnswer, $saveFile);
+    saveNewQuestion($questionType, $question, $correctAnswer);
     ?>
         <h2>Question : </h2>
 
