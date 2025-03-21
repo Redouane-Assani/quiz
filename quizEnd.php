@@ -1,4 +1,5 @@
 <?php
+session_start();
 // TACHE 5C : ne charger la page que si l'utilisateur est ADMIN ou USER
 
 
@@ -10,18 +11,15 @@ require('./libraries/sessionFunctions.php');
     /**
      * ------------------TACHE 5Q : Modifier le script pour :----------------------------
      * - Récupérer le score avec la bonne signature de fonction
+     * 
      * - Récupérer la limite de questions depuis le paramètre de session adéquat
      */
 
 
-#----------------TACHE 3B : Compléter la page de résultat du Quiz------------------
-
-#Récupérer le login de l'utilisateur
-$login = getSessionLogin(); # A COMPLETER
 #Récupérer le score de l'utilisateur 
-$score = getScore($login); # A COMPLETER (vous venez de coder une fonction pour ça...)
+$score = getScore(); # A COMPLETER (vous venez de coder une fonction pour ça...)
 #Récupérer la limite de question, passée à la page par la méthode HTTP GET
-$questionsLimit = $_GET["totalQuestions"]; # A COMPLETER
+$questionsLimit =$_SESSION ["totalQuestions"]; # A COMPLETER
 #Calculer le score sous forme de pourcentage
 $scorePercentage = ($score / $questionsLimit) * 100; # A COMPLETER
 
