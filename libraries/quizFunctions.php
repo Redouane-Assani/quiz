@@ -1,17 +1,4 @@
 <?php
-    /**
-     * ------------------TACHE 5O : Modifier la fonction displayNewQuestion pour :----------------------------
-     * - renommer la fonction en "displayQuestion"
-     * - ne plus demander de paramètre (modifier la signature !)
-     * - Vérifier grâce aux paramètres de session :
-     *          SI  le numéro de question est > 0 + l'utilisateur n'a pas répondu à la question en cours: 
-     *                  alors reposer la question (elle est stockée dans les différents paramètres de session)
-     *          SINON :
-     *                  poser une nouvelle question comme précédemment
-     * - Ne plus passer le "login" en champ caché dans le formulaire de réponse
-     */
-
-// ----------TACHE 2G : Compléter la fonction displayNewQuestion ----------------------
 
 /**
  * Affiche une nouvelle question pour le quiz de l'utilisateur passé en login
@@ -19,51 +6,56 @@
  * 
  * Génère une question de type aléatoire parmi ceux disponibles
  */
-function displayNewQuestion($login)
+function displayQuestion()
 {
-    $saveFile = "./temp/quiz_$login.csv";
+    # Vérifie grâce aux paramètres de session si le numéro de question est > 0 + l'utilisateur n'a pas répondu à la question en cours:
+    
+
     #Variables qui seront utilisées quel que soit le type de questions
-    $questionType = "";
+    $questionType ="";
     $question = "";
     $correctAnswer = "";
 
+    if ($_SESSION['questionNumber'] > 0 && $_SESSION['questionWasAnswered'] == 'false'){
+        $questionType = $_SESSION["questionType"];
+        $question = $_SESSION["question"];
+        $correctAnswer = $_SESSION['expectedAnswer'];
+    } else {
 
-    # -------------------------------------TACHE 3L : ---------------------------------
-    // Permettre la sélection d'un type aléatoire de questions entre algèbre et géographie !
+        $randomQuestion = [];
 
-    $randomQuestion = [];
+        $nbaleatoire = rand(1,2);
 
-    $nbaleatoire = rand(1,2);
-
-    switch($nbaleatoire){
-        case 1:
-            $randomQuestion = randomCapitalsQuestion();
-            break;
-        case 2:    
-            $randomQuestion = randomAlgebraQuestion(); 
-            break;
+        switch($nbaleatoire){
+            case 1:
+                $randomQuestion = randomCapitalsQuestion();
+                break;
+            case 2:    
+                $randomQuestion = randomAlgebraQuestion(); 
+                break;
 
 
-    }
+        }
 
     #Tache 2 : Pour l'instant, seulement ce type de question, mais d'autres viendront
    
 
 
 
-    $questionType = $randomQuestion[0];
+        $questionType = $randomQuestion[0];
 
-    switch ($questionType) {
-        case "direct":
-            $question=$randomQuestion[1];
-            $correctAnswer=$randomQuestion[2];
-            break;
-        default:
-            header("Location: index.php");
-            break;
+        switch ($questionType) {
+            case "direct":
+                $question=$randomQuestion[1];
+                $correctAnswer=$randomQuestion[2];
+                break;
+            default:
+                header("Location: index.php");
+                break;
+        }
+        saveNewQuestion($questionType, $question, $correctAnswer);
     }
     #TACHE 2G : Utiliser la fonction adéquate pour sauvegarder la réponse attendue
-    saveNewQuestionCorrectAnswer($correctAnswer, $saveFile);
     ?>
         <h2>Question : </h2>
 
@@ -77,7 +69,6 @@ function displayNewQuestion($login)
         case "direct":
             ?>
                 <form method="GET" action="/scripts/validateAnswer.php">
-                    <input type ="hidden" name ="login" value="<?=$login?>">
                     <input type ="text" name = "answer" placeholder="votre reponse"> 
                     <input type="submit" value="Valider" />
                 </form>
