@@ -14,22 +14,18 @@
 #----------------TACHE 2A : Compléter la fonction startQuizForSession-------------------
 
 /**
- * Créée le fichier de sauvegarde du Quiz pour la session en cours.
- * 
- * La session est déterminée par lecture du fichier ./temp/login.txt
- * 
- * Si l'utilisateur n'est pas authentifié, renvoie à la page d'accueil.
- * 
- * S'il est authentifié, création d'un fichier utilisant le login de la personne, format ./temp/quiz_login.csv. Ce fichier contiendra "0;0;0\n".Puis la fonction recharge la page quiz.php
+ * Passe $_SESSION["quizStarted"] à "true", indiquant qu'un Quiz est démarré pour l'utilisateur
+ * @param $nbQuestions le nombre de questions souhaité par l'utilisateur (minimum 4)
  */
-function startQuizForSession()
+function startQuizForSession($nbQuestions)
 {
-    $login = getSessionLogin();
-
-    if ($login != false) {
-        $file = fopen("./temp/quiz_$login.csv", 'w');
-        fwrite($file, "0;0;0\n");
-        fclose($file);
+    if ($_SESSION["authenticated"] != null ) {
+        $_SESSION["quizStarted"] = "true";
+        if ($nbQuestions <= 4) {
+            $_SESSION["totalQuestions"] = $nbQuestions;
+        } else {
+            $_SESSION["totalQuestions"] = 4;
+        }
         header("Location: quiz.php");
     } else {
         header("Location: index.php");
