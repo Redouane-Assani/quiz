@@ -1,6 +1,6 @@
 <?php
 // TACHE 5C : ne charger la page que si l'utilisateur est ADMIN ou USER
-
+session_start();
 # TACHE 2H : Compléter le script de vérification de la réponse de l'utilisateur
 
 # On arrive sur ce script depuis un formulaire comportant deux champs : "login" et "answer"
@@ -16,24 +16,17 @@ require('../libraries/quizFunctions.php');
      * - Ne plus utiliser le champ "login" du formulaire qui a été supprimé
      */
 
-     
-
-$login = $_GET['login'];
-$file = "../temp/quiz_$login.csv";
-$saveFileContent = getSaveFileContent($file);
+$login = $_SESSION["pseudo"];
 #Regarder la définition de la fonction pour savoir ce que contient $saveFileContent
 $userAnswer = $_GET["answer"];
-$question = $saveFileContent[0];
-$trueAnswer = $saveFileContent[1];
-$score = $saveFileContent[2];
+$question = $_SESSION["question"];
+$trueAnswer = $_SESSION["expectedAnswer"];
+$score = $_SESSION["score"];
 $valid = ($trueAnswer == $userAnswer);
 
 if ($valid) {
     $score++;
-    $data = "$question;$trueAnswer;$score";
-    $quizFile = fopen($file, "w");
-    fwrite($quizFile, $data);
-    fclose($quizFile);
+    $_SESSION['score'] = $score;
 }
 
 #Renvoie sur la page du quiz une fois la vérification effectuée
