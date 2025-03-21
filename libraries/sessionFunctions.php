@@ -127,25 +127,19 @@ function getSessionLogin()
  * @param string $login : identifiant de l'utilisateur
  * @return bool true si admin ; false si simple user
  */
-function isUserAdmin($login)
+
+function isUserAdmin()
 {
     # A COMPLETER
     # Rappel : les utilisateurs sont stockés dans le fichier "./login_data/logins.csv", 
     #et une nouvelle colonne a été ajoutée : elle indique s'ils sont "user" ou "admin"
    
-    $isValidId = false;
-    $ids = fopen("../login_data/logins.csv", "r"); 
-
-    while( ($line = fgetcsv($ids, null, ";") ) != false) { 
-        if ($_POST["login"] == $line[0]){
-            if($line[2] == "admin"){
-                $isValidId = true;
-                break;
-            }         
-        }
+    if($_SESSION['authenticated'] == 'admin'){
+        return true;
     }
-    fclose($ids);
-    return $isValidId;
+    else{
+        return false;
+    }
 }
 #----------------TACHE 3J : Compléter la fonction getUserList()------------
 
