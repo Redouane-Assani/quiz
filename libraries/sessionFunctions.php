@@ -77,12 +77,15 @@ function closeQuizForSession()
     # A COMPLETER
     # Supprimer la sauvegarde du quiz revient à supprimer, si l'utilisateur enregistré est "bob", le fichier ./temp/quiz_bob.csv 
     # Utiliser donc à bon escient la fonction ci-dessous getSessionLogin() !
-    $session = getSessionLogin();
-    
-    if ($session) {
-        unlink("./temp/quiz_$session.csv");
-        return true;
-    } else return false;
+   
+    $_SESSION['quizStarted'] = 'false';
+    $_SESSION['questionNumber'] = 0;
+    $_SESSION['questionWasAnswered'] = 'false';
+    $_SESSION['questionType'] = "";
+    $_SESSION['question'] = "";
+    $_SESSION['expectedAnswer'] = "";
+    $_SESSION['score'] = 0;
+    $_SESSION['totalQuestions'] = 0;
 }
 
 
