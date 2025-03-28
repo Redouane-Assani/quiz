@@ -10,7 +10,7 @@
 // 5A : Demander à utiliser les sessions
 session_start();
 // 5A : Vérifier dans cette boucle si l'utilisateur est admin
-
+ 
 require('../libraries/databaseFunctions.php');
 
 
