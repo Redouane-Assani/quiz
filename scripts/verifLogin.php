@@ -35,7 +35,7 @@ fclose($ids);
 if ($isValidId == true) {
     #Si l'identification est bonne, initialisation des valeurs stockées dans $_SESSION
     $_SESSION = [
-        "authenticated" => $isAdmin ? "admin" : "user",
+        "authenticated" => $line[2],
         "pseudo" => $login,
         "quizStarted" => "false",
         "questionNumber" => 0,
