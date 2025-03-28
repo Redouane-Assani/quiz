@@ -38,14 +38,25 @@ class qcmTexte
     {
         #----------------------6A-----------------------
         echo '
-        <form action="..." method="GET"> 
+        <form action="scripts/validateAnswer.php" method="GET"> 
             <fieldset>
                 <legend>Choisissez une réponse :</legend>
                 <div>
                     <input type="radio" id="answerA" name="answer" value="a"/>
                     <label for="answerA">'.$this->answerA.'</label>
                 </div>
-                ...
+                  <div>
+                    <input type="radio" id="answerB" name="answer" value="b"/>
+                    <label for="answerB">'.$this->answerB.'</label>
+                </div>
+                  <div>
+                    <input type="radio" id="answerC" name="answer" value="c"/>
+                    <label for="answerC">'.$this->answerC.'</label>
+                </div>
+                  <div>
+                    <input type="radio" id="answerD" name="answer" value="d"/>
+                    <label for="answerD">'.$this->answerD.'</label>
+                </div>
             </fieldset>
             <input type="submit" value="Valider" />
         </form>';
@@ -57,7 +68,7 @@ class qcmTexte
      */
     public function getDatabaseId()
     {
-        #-----------------------------6A-----------------------
+      return $this->databaseId;
     }
 
 

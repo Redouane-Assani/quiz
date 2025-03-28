@@ -64,11 +64,14 @@ function displayQuestion(){
 
         #---------------------------6B----------------------------------
 
-        $typesOfQuestions = ['CG', 'CITIES', 'MATHS'];
+        $typesOfQuestions = ['CG', 'SIO', 'CITIES', 'MATHS'];
         $randomChoice = $typesOfQuestions[array_rand($typesOfQuestions)];
         switch($randomChoice){  
             case 'CG':
                 $randomQuestion = randomQcmTexteQuestion('CG');
+                break;
+            case 'SIO':
+                $randomQuestion = randomQcmTexteQuestion('SIO');
                 break;
             case 'CITIES':
                 $randomQuestion = randomCapitalsQuestion();
@@ -85,8 +88,8 @@ function displayQuestion(){
     
         switch($questionType){
             case "qcm-texte":
-                $question = $randomQuestion[1]->getDatabaseId(); #Dans le cas d'une question QCM, on stocke dans $question l'ID de la question dans la BDD
-            #-------------------------------6B------------------------
+                $question = $randomQuestion[1]->getDatabaseId(); 
+                $correctAnswer = $randomQuestion[1]->getGoodAnswer();
             case "direct":
                 $question = $randomQuestion[1];
                 $correctAnswer = $randomQuestion[2];
@@ -104,8 +107,9 @@ function displayQuestion(){
 
     switch($questionType){        
         case "qcm-texte":
-            $qcm = GetQcmTexteById($question); #On obtient l'objet QCM texte correspondant à $question = ID dans la BDD       
-        #-------------------------------6B------------------------
+            $qcm = GetQcmTexteById($question);
+            $qcm->displayQuestion();
+            $qcm->displayAnswerForm();
             break;
 
         case "direct":
@@ -135,11 +139,12 @@ function displayQuestion(){
 function randomQcmTexteQuestion(string $questionFamily){
     require_once('./libraries/databaseFunctions.php');
     require_once('./classes/qcmTexte.php');
-    #---------------------------6C--------------------------
-        //utiliser une fonction de la base de données pour obtenir l'ensemble des IDs des questions du type sélectionné
-        //Tirer un ID au hasard
-        //Créer l'objet $randomQcm correspondant à cet ID
-    return ['qcm-texte', $randomQcm];
+    
+    $tableauid=GetQcmTexteIdsByType($questionFamily);
+    $cle=array_rand($tableauid);
+    $valeur=$tableauid[$cle];
+    $randomQcm=GetQcmTexteById($valeur);
+   return ['qcm-texte', $randomQcm];
 }
 
 

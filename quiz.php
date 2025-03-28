@@ -50,6 +50,7 @@ include('./partials/navbar.php');
     {
         ?>
 
+
             <form action="quiz.php" method="GET">
                 <input type="hidden" name="startQuiz" value="yes">
                 <label for="nbQuestions">Choisissez le nombre de questions du Quiz : </label>
