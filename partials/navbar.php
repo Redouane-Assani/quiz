@@ -1,3 +1,6 @@
+<?php 
+    session_start();
+?>
 
 <nav>
     <a href="./scripts/disconnect.php"><ul>Déconnexion</ul></a>
@@ -6,7 +9,6 @@
     /**
     * ------------------TACHE 5E : N'afficher le lien vers "Administration" QUE si l'utilisateur est log comme admin----------------------------
     */
-    session_start();
     if($_SESSION['authenticated'] == 'admin'){
         echo '<a href="admin.php"><ul>Admin</ul></a>';
     }
