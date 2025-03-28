@@ -135,11 +135,12 @@ function displayQuestion(){
 function randomQcmTexteQuestion(string $questionFamily){
     require_once('./libraries/databaseFunctions.php');
     require_once('./classes/qcmTexte.php');
-    #---------------------------6C--------------------------
-        //utiliser une fonction de la base de données pour obtenir l'ensemble des IDs des questions du type sélectionné
-        //Tirer un ID au hasard
-        //Créer l'objet $randomQcm correspondant à cet ID
-    return ['qcm-texte', $randomQcm];
+    
+    $tableauid=GetQcmTexteIdsByType($questionFamily);
+    $cle=array_rand($tableauid);
+    $valeur=$tableauid[$cle];
+    $randomQcm=GetQcmTexteById($valeur);
+   return ['qcm-texte', $randomQcm];
 }
 
 
