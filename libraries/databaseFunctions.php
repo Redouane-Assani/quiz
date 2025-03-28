@@ -37,17 +37,29 @@ function ConnexionDB() {
  * @return false si les identifiants ne correspondent pas
  * @return string le rôle (user ou admin) si les identifiants correspondent
  */
-function verifyCredentials(){
+function verifyCredentials($username, $password) {
         // ----------------------6E---------------------------
         // Récupération des paramètres et de la poignée de connexion
         $dbParams = GetDbParams();
         $dbh = ConnexionDB();
         
         //Utiliser la requête getCredentials pour obtenir le mot de passe et le rôle de l'utilisateur passé en paramètre
+        $statement = $dbParams['querySQL']['getCredentials'];
+        $pdoStmt = $dbh->prepare($statement);
+        $pdoStmt->bindParam(':nom', $username);    // Lien de variable nécessaire pour l'exécution de la requête préparée
+        $pdoStmt->execute();
 
-        // Penser à fermer la connexion
-        
-        //Si le mot de passe fourni par l'utilisateur est correct et non nul, retourner le rôle de l'utilisateur, sinon retourner false
+        $result = $pdoStmt->fetch();
+
+        $pdoStmt=null;
+        $dbh=null;
+
+        if ($password !== null && $result['uMotDePasse'] == $password) {
+            $role = $result['uRole'];
+            return $role;
+        } else {
+            return false;
+        }
 }
 
 /**
