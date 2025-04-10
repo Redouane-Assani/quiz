@@ -6,6 +6,7 @@
  * @method displayAnswerForm() utilise les propriétés de l'objet pour afficher un formulaire de réponse
  * @method getDatabaseId() retourne l'identifiant de la question dans la BDD
  * @method getGoodAnswer()  retourne la bonne réponse
+ * @method getGoodAnswerInTextForm() retourne la bonne réponse sous la forme de la proposition correspondante
  * @method getQuestion() retourne la question sous forme d'une chaine de caractères
  */
 class qcmTexte
@@ -90,5 +91,12 @@ class qcmTexte
     }
 
 
+    /**
+     * @return string la réponse attendue sous sa forme textuelle, telle que proposée à l'utilisateur quand la question est posée
+     */
+    public function getGoodAnswerInTextForm()
+    {
+       //------------------------7B------------------
+    }
 
 }

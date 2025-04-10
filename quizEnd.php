@@ -41,17 +41,8 @@ $performance = $scorePercentage < 31 ? "Tu n'es vraiment pas ouf ..." :
 
 
 
-?>
+ include('./partials/navbar.php'); ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fin du quiz</title>
-</head>
-<?php include('./partials/navbar.php'); ?>
-<body>
     <h1>Hello <?=$login?>, vous avez fini votre quiz !</h1>
 
     <h3>SCORE : <?=$scorePercentage;?>%</h3>
@@ -69,7 +60,6 @@ $performance = $scorePercentage < 31 ? "Tu n'es vraiment pas ouf ..." :
 
 
 
-</body>
-</html>
-
-<?php include('./partials/seeGlobals.php'); ?>
+<?php 
+include('./partials/footer.php');
+include('./partials/seeGlobals.php'); ?>

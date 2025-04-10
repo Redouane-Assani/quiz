@@ -1,20 +1,5 @@
 <?php
 
-// ---------------------------DESCRIPTION FICHIER HIGH SCORES--------------------------
-
-/**
- * Localisé en :
- *      login_data/highScores.csv
- * Contient sur chaque ligne :
- *      user;score
- *          user : pseudo correspondant à ceux stockés dans logins.csv
- *          score : entier entre 0 et 100 (score calculé en pourcentage)
- */
-
-
-
-
-//-----------------------------TACHE 4A : Compléter la fonction getHighScores()-------------------------
 
 
 /**
@@ -23,6 +8,10 @@
  */
 function getHighScores()
 {
+
+    //----------------7A : A modifier-----------------------
+
+
     $scoreArray = [];
     $scorefile=file('./login_data/highScores.csv');
     #A COMPLETER : 
@@ -34,8 +23,6 @@ function getHighScores()
     } 
     return $scoreArray;
 }
-
-//-----------------------------TACHE 4B : Compléter la fonction getHighScoresByDescendingOrder()-------------------------
 
 /**
  * Renvoie un tableau contenant les scores par pseudo, trié dans l'ordre décroissant des scores
@@ -52,12 +39,6 @@ function getHighScoresByDescendingScore()
     return $scoreArray;
 }
 
-
-
-
-//-----------------------------TACHE 4C : Compléter la fonction insertScoreIfHigher()-------------------------
-
-
 /**
  * Insère le score de l'utilisateur.
  * 
@@ -67,6 +48,9 @@ function getHighScoresByDescendingScore()
  * @return bool true si le score a été ajouté ; false si l'utilisateur avait déjà un meilleur score
  */
 function insertScoreIfHigher($login, $score){
+
+    //----------------7A : A modifier-----------------------
+
     $newHigherScore = false;
     $find = false;
     $scoresList = getHighScores();

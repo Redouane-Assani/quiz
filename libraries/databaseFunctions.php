@@ -221,3 +221,60 @@ function GetQcmTexteById(int $id)
     return $qcm;
 }
 
+
+
+
+
+/**
+ * Génère un tableau contenant les Ids (numéros dans la base)
+ * des questions correspondant au type passé en paramètre
+ * @param string $type code lettré identifiant un type de question dans la base
+ * @return array $ids tableau comportant les numéros des questions
+ */
+function GetQcmImageIdsByType(string $type)
+{
+    // -------------------------7C------------------------------
+}
+
+/**
+ * Renvoie un objet de classe qcmImage contenant les champs de la question
+ * de la table qcmImage dont l'ID a été passé en paramètre
+ * @param int $id identifiant de la question
+ * @return qcmImage objet de classe qcmImage
+ */
+function GetQcmImageById(int $id)
+{
+   // -------------------------7C------------------------------
+}
+
+//--------------------------FONCTIONS LIEES AUX SCORES----------------------------------
+
+/**
+ * Renvoie une liste des utilisateurs associés à leur scores
+ * @return Array [pseudo] => score en pourcentage
+ */
+function getScores(){
+   // -------------------------7A------------------------------
+
+}
+
+
+
+/**
+ * Renvoie le meilleur score actuel de l'utilisateur
+ * @param string $username
+ * @return int le meilleur score actuel
+ */
+function getUserScore(string $username){
+    // -------------------------7A------------------------------
+}
+
+
+/**
+ * Insère un nouveau score pour l'utilisateur
+ * @param string $username
+ * @param int $score
+ */
+function editUserScore(string $username, int $score){
+     // -------------------------7A------------------------------
+}

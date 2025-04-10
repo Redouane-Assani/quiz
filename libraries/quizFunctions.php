@@ -16,8 +16,10 @@ function displayLastQuestionResult(){
                 require_once('libraries/databaseFunctions.php');
                 $qcm = GetQcmTexteById($_SESSION["question"]);
                 $question = $qcm->getQuestion();
+                // -----------------7B : afficher la réponse textuelle, pas 'a', 'b'...--------------------
                 $correctAnswer = $qcm->getGoodAnswer();
                 break;
+            // -----------------7C : case'qcm-image'--------------------   
             default:
                 return;
         }            
@@ -62,12 +64,11 @@ function displayQuestion(){
         // Si l'utilisateur a bien répondu à la dernière question, nouvelle question
 
 
-        #---------------------------6B----------------------------------
-
         $typesOfQuestions = ['CG', 'SIO', 'CITIES', 'MATHS'];
         $randomChoice = $typesOfQuestions[array_rand($typesOfQuestions)];
         switch($randomChoice){  
             case 'CG':
+                // -----------------7C : générée aléatoirement qcmTexte ou qcmImage--------------------
                 $randomQuestion = randomQcmTexteQuestion('CG');
                 break;
             case 'SIO':
@@ -95,6 +96,7 @@ function displayQuestion(){
                 $question = $randomQuestion[1];
                 $correctAnswer = $randomQuestion[2];
                 break;
+            // -----------------7C : case'qcm-image'--------------------
             default:
                 header("Location: index.php");
                 break;
@@ -123,7 +125,7 @@ function displayQuestion(){
                 </form>
             <?php
             break;
-
+        // -----------------7C : case'qcm-image'--------------------
         default:
             header("Location: index.php");
             break;
@@ -149,7 +151,15 @@ function randomQcmTexteQuestion(string $questionFamily){
 }
 
 
-
+/**
+ * Renvoie sous la forme d'un tableau une question aléatoire de type QCM Image du type indiqué
+ * @param string $questionFamily identifie le thème de la question ('CG', 'SIO'... voir BDD)
+ * @return Array [0] : type de question (qcm-image), [1] : objet qcmImage
+ */
+function randomQcmImageQuestion(string $questionFamily){
+    // -----------------7C --------------------
+ }
+ 
 
 /**
  * Renvoie sous la forme d'un tableau une question aléatoire sur les capitales

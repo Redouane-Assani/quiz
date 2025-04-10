@@ -1,27 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projet Quiz</title>
-</head>
-<body>
+<?php session_start();
 
-    <?php
-    require('partials/navbar.php') ;
-    ?>
-    <h1>Projet Quiz SIO</h1>
+include('./partials/navbar.php'); 
+require('./libraries/highScoreFunctions.php');
+?>
+    <div class="row mx-3 mt-5">
+        <div class="col-12 mt-5"></div>
+        <div class="col-12 offset-md-1 col-md-10 offset-xl-2 col-xl-8">
+            <h1>Projet Quiz SIO</h1>
 
-    <h3>Identification</h3>
-    
-
+            <h3>Identification</h3>
         
-        <form method="POST" action="./scripts/verifLogin.php">
-            <input type="text"name="login" placeholder="login" required/>
-            <input type="password" name="mdp" placeholder="mot de passe" required/>
-            <input type="submit" value="se connecter"/>
-        </form>
 
+            
+            <form action="./scripts/verifLogin.php" method="POST">
+                <div class="row mb-3">
+                    <div class="col-lg-2"></div>
+                    <div class="col-sm-4 col-lg-3 col-12 ">
+                        <label for="username" class="form-label">Identifiant:</label>
+                    </div>
+                    <div class="col-sm-8 col-lg-5 col-12">
+                        <input type="text" name="login" id="username" placeholder="Votre login" class="form-control" required>
+                    </div>
+                    <div class="col-lg-2"></div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-lg-2"></div>
+                    <div class="col-sm-4 col-lg-3 col-12 ">
+                        <label for="passwd" class="form-label">Mot de passe:</label>
+                    </div>
+                    <div class="col-sm-8 col-lg-5 col-12">
+                        <input type="password" name="mdp" id="passwd" placeholder="Mot de passe" class="form-control" required>
+                    </div>
+                    <div class="col-lg-2"></div>
+                </div>
+                <input type="submit" value="Connexion" class="btn btn-primary offset-sm-4 col-sm-4">            
+            </form>
+        </div>    
+        <div class="col-12 mt-5"></div>
+        <div class="col-12 offset-md-1 col-md-10 offset-xl-2 col-xl-8">
+    </div>
 
     <?php
        
@@ -45,8 +62,10 @@
         displayHighScores(3);
     ?>
 
-</body>
-</html>
 
-<?php include('./partials/seeGlobals.php'); ?>
+<?php 
 
+include('./partials/footer.php'); 
+include('./partials/seeGlobals.php'); 
+
+?>

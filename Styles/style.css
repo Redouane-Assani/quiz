@@ -1,0 +1,24 @@
+body{
+    background-color: rgb(121, 100, 82);
+    color: rgb(243, 255, 255);
+    --primary: rgb(43, 54, 84);
+    --secondary: rgb(64, 44, 83);
+
+    
+}
+
+
+
+h1 {
+    text-align: center;
+}
+
+a {
+    color : var(--primary);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--secondary);
+ }
+

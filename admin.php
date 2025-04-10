@@ -12,13 +12,6 @@ if (isUserAdmin($login) == false){
 include('./partials/navbar.php');
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interface d'administration</title>
-</head>
 <h2>Menus d'administration</h2>
 <nav>
     <ul><a href="admin.php?mode=users">Gestion des utilisateurs</a></ul>
@@ -88,7 +81,9 @@ include('./partials/navbar.php');
 <?php
     } 
 ?>
-</body>
-</html>
 
-<?php include('./partials/seeGlobals.php'); ?>
+<?php 
+
+
+include('./partials/footer.php');
+include('./partials/seeGlobals.php'); ?>

@@ -19,7 +19,8 @@ if ($valid) {
 }
 $_SESSION["questionWasAnswered"] = "true";
 #Renvoie sur la page du quiz une fois la vérification effectuée
-header("Location: ../quiz.php");
+$answer = $_GET["answer"];
+header("Location: ../quiz.php?answer=$answer");
 
 
 # NOTE : pour les tests, taper les valeurs des champs $_GET dans l'URL de la page !
