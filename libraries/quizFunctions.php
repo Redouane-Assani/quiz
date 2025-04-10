@@ -90,6 +90,7 @@ function displayQuestion(){
             case "qcm-texte":
                 $question = $randomQuestion[1]->getDatabaseId(); 
                 $correctAnswer = $randomQuestion[1]->getGoodAnswer();
+                break;
             case "direct":
                 $question = $randomQuestion[1];
                 $correctAnswer = $randomQuestion[2];
@@ -355,28 +356,16 @@ function divisionQuestion(){
 
 
 
-
-    /**
-     * ------------------TACHE 5N : Modifier la fonction saveNewQuestionCorrectAnswer pour :----------------------------
-     * - renommer la fonction en "saveNewQuestion"
-     * - demander 3 paramètres : $questionType, $question, $answer (modifier la signature !)
-     * - Modifier les paramètres de session suivants :
-     *      numéro de question à +1 ; question répondu à "false" ;
-     *      $questionType, $question, $answer seront passés aux paramètres de session adéquats
-     */
-
 /**
  * Sauvegarde la bonne réponse d'une nouvelle question
  * @param string $questionType : le type de question
  * @param string $answer : la réponse attendue
  * @param string $saveFile : le chemin du fichier de sauvegarde (./temp/quiz_login.csv)
  * 
- * Incrémente de 1 le numéro de la question(premier champ), et sauvegarde la bonne réponse (2e champ). Le 3e champ reste inchangé
+ * Incrémente de 1 le numéro de la question, et sauvegarde la bonne réponse, la question et le type de question dans $_SESSION
  */
 function saveNewQuestion($questionType, $question, $answer) {
-    $numQuestion = $_SESSION["questionNumber"];
-    $numQuestion += 1;
-
+    $_SESSION["questionNumber"] += 1;
     $_SESSION["questionType"] = $questionType;
     $_SESSION["question"] = $question;
     $_SESSION["expectedAnswer"] = $answer;
