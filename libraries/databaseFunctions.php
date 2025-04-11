@@ -93,28 +93,41 @@ function getUsers(){
  * @param string $password
  * @param string $role 'user' ou 'admin'
  */
-function insertUser(){
+function insertUser($username, $password, $role){
     // ----------------------6G---------------------------
     // Récupération des paramètres et de la poignée de connexion
     $dbParams = GetDbParams();
     $dbh = ConnexionDB();
-        
+
+    $statement = $dbParams['querySQL']['addUser'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':nom', $username);    // Lien de variable nécessaire pour l'exécution de la requête préparée
+    $pdoStmt->bindParam(':mdp', $password);
+    $pdoStmt->bindParam(':role', $role);
+    $pdoStmt->execute();
     //Utiliser la requête addUser pour ajouter un utilisateur à la BDD dont les informations seront fournies en paramètres (bien regarder la doc)
 
     // Penser à fermer la connexion
-    
+    $pdoStmt=null;
+    $dbh=null;
 }
 
 /**
  * Supprime un utilisateur de la base de données
  * @param string $username l'utilisateur à supprimer
  */
-function deleteUser(){
-    // ----------------------6H---------------------------
+function deleteUser($username){
     // Récupération des paramètres et de la poignée de connexion
     $dbParams = GetDbParams();
     $dbh = ConnexionDB();
+    $statement = $dbParams['querySQL']['deleteUser'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':nom', $username);    // Lien de variable nécessaire pour l'exécution de la requête préparée
+    $pdoStmt->execute();
 
+    // fermeture de la connexion
+    $pdoStmt = null;
+    $dbh = null;
     //Utiliser la requête deleteUser pour supprimer un utilisateur de la BDD dont le nom aura été fourni en paramètre (bien regarder la doc)
 
     // Penser à fermer la connexion
