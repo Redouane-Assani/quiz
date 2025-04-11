@@ -86,7 +86,7 @@ class qcmTexte
      */
     public function getQuestion()
     {
-        #-----------------------------6D-----------------------
+        return $this->question;
         
     }
 
