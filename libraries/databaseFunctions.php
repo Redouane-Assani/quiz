@@ -121,12 +121,22 @@ function getQuestionTypes(){
     $dbh = ConnexionDB();
   
     //Utiliser la requête getQuestionTypes pour obtenir un set de résultat contenant les sigles et description
-
+    // La requête est lue directement depuis le contenu du fichier database.cfg, converti en tableau plus haut.
+    $statement = $dbParams['querySQL']['getQuestionTypes'];  
     // Parcourir ce set de résultat et peupler un tableau [sigle] => description
+    $pdoStmt = $dbh->query($statement);
+    $typeQuestion = [];
+    while (($ligne = $pdoStmt->fetch())) { 
 
+        $sigle=$ligne['tSigle'];
+        $description=$ligne['tDescription'];
+        $typeQuestion[$sigle]=$description;
+    }
     // Penser à fermer la connexion
-
+    $pdoStmt=null;
+    $dbh=null;
     // Retourner le tableau
+    return $typeQuestion;
 }
 
 
