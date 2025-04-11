@@ -23,7 +23,7 @@ include('./partials/navbar.php');
         else {
             header("Location: quizEnd.php");
         }
-    } 
+    }
     // Si un nouveau quiz a été lancé via le formulaire
     elseif ( $_GET["startQuiz"]!= null)
     {

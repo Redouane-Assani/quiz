@@ -53,7 +53,7 @@ include('./partials/navbar.php');
 ?>
         <h1>Création d'un nouvel utilisateur</h1>
 
-        <form action="./scripts/newUser.php" method="GET">
+        <form action="./scripts/newUser.php" method="POST">
             <input type="text" name="id" placeholder="Pseudo" required>
             <input type="text" name="mdp" placeholder="Mot de passe" required>
             <select name="role">
