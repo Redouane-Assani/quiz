@@ -73,6 +73,18 @@ function getUsers(){
     $dbh = ConnexionDB();
 
     // Penser à fermer la connexion après avoir complété un tableau avec la liste des utilisateurs. Ce tableau sera ensuite retourné.
+    $utilisateur = [];
+    $statement = $dbParams['querySQL']['getUsers'];
+    $pdoStmt = $dbh->query($statement);
+    while (($row = $pdoStmt->fetch())) {
+        $result = $row['uNom'];
+        $utilisateur[] = $result ;
+    }
+    
+    // fermeture de la connexion
+    $pdoStmt=null;
+    $dbh=null;
+    return $utilisateur;
 }
 
 /**
