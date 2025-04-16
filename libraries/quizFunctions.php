@@ -78,7 +78,6 @@ function displayQuestion(){
         $randomChoice = $typesOfQuestions[array_rand($typesOfQuestions)];
         switch($randomChoice){  
             case 'CG':
-                // -----------------7C : générée aléatoirement qcmTexte ou qcmImage--------------------
                 $randomQuestions = [randomQcmTexteQuestion('CG'), randomQcmImageQuestion('CG')];
                 $cle = array_rand($randomQuestions);
                 $randomQuestion = $randomQuestions[$cle];
