@@ -234,6 +234,21 @@ function GetQcmTexteById(int $id)
 function GetQcmImageIdsByType(string $type)
 {
     // -------------------------7C------------------------------
+    $dbParams = GetDbParams();
+    $dbh = ConnexionDB();
+        // La requête est lue directement depuis le contenu du fichier database.cfg, converti en tableau plus haut.
+    $statement = $dbParams['querySQL']['getQcmImageIdsByType'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':type', $type);    // Lien de variable nécessaire pour l'exécution de la requête préparée
+    $pdoStmt->execute();
+    $ids=[];    // Tableau de résultat
+    while ($row = $pdoStmt->fetch())    // Remplissage avec chaque ligne du résultat de la requête
+    {
+        $ids[] = $row['qiId'];
+    }
+    $pdoStmt=null;
+    $dbh=null;
+    return $ids;
 }
 
 /**
@@ -245,6 +260,34 @@ function GetQcmImageIdsByType(string $type)
 function GetQcmImageById(int $id)
 {
    // -------------------------7C------------------------------
+    $dbParams = GetDbParams();
+    $dbh = ConnexionDB();
+        // La requête est lue directement depuis le contenu du fichier database.cfg, converti en tableau plus haut.
+    $statement = $dbParams['querySQL']['getQcmImageById'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':id', $id);    // Lien de variable nécessaire pour l'exécution de la requête préparée
+    $pdoStmt->execute();
+
+    require_once('./classes/qcmImage.php');
+
+    while($result = $pdoStmt->fetch())  // Boucle exécutée une seule fois sur le résultat
+    {
+            // Création d'un OBJET de type qcmTexte (défini dans /Classes) qui contient tous les éléments d'une question
+        $qcm = new qcmImage(
+            $id,
+            $result['qiImage'],
+            $result['qiReponseA'], 
+            $result['qiReponseB'], 
+            $result['qiReponseC'], 
+            $result['qiReponseD'],
+            $result['qiBonneReponse']
+        );
+        break;
+    }
+
+    $pdoStmt=null;
+    $dbh=null;
+    return $qcm;
 }
 
 //--------------------------FONCTIONS LIEES AUX SCORES----------------------------------

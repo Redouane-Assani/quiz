@@ -87,7 +87,6 @@ class qcmTexte
     public function getQuestion()
     {
         return $this->question;
-        
     }
 
 
