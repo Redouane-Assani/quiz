@@ -71,21 +71,28 @@ function displayHighScores($scoresToDisplay = 0)
 {
     $highScores = getHighScoresByDescendingScore();
 
-    echo '<table>';
-    echo '<tr><th>Pseudo</th><th>Score</th></tr>';
+    echo '<div class="col-12 col-lg-6 offset-lg-3">';
+    echo '<table class="table"><tbody>';
+    echo '    <tr>
+    <thead class="table-dark">
+        <th >Place</th>
+        <th >Pseudo</th>
+        <th >Score</th>
+    </thead>
+    </tr>';
 
     $count = 0;
     foreach ($highScores as $pseudo => $score) {
         if ($scoresToDisplay > 0 && $count >= $scoresToDisplay) {
             break;
         }
-
-        echo "<tr><td>{$pseudo}</td><td>{$score}%</td></tr>";
         $count++;
+        echo "<tr><td>{$count}</td><td>{$pseudo}</td><td>{$score}%</td></tr>";
+        
     }
 
-    echo '</table>';
-
+    echo '</tbody></table>';
+    echo '</div>';
     #A COMPLETER : Utiliser la fonction getHighScoresByDescendingScore() pour obtenir le tableau des scores par ordre décroissant
 
     #Afficher ensuite un tableau HTML contenant dans une colonne les utilisateurs, dans l'autre leur score
@@ -103,29 +110,32 @@ function displayHighScores($scoresToDisplay = 0)
  */
 function displayPlayerScoreAmongHighScores($userLogin)
 {
-    $scoreArray = getHighScoresByDescendingScore();
+    $highScores = getHighScoresByDescendingScore();
 
-    ?>
-        <table>
-    <?php
-    foreach($scoreArray as $login => $score) {
-        if ($login == $userLogin){
-    ?>
-            <tr style="color:red">
-                <td><?=$login?></td>
-                <td><?=$score?></td>
-            </tr>
-    <?php
-        } else {       
-    ?>
-            <tr>
-                <td><?=$login?></td>
-                <td><?=$score?></td>
-            </tr>
-    <?php
+    echo '<div class="col-12 col-lg-6 offset-lg-3">';
+    echo '<table class="table"><tbody>';
+    echo '    <tr>
+    <thead class="table-dark">
+        <th >Place</th>
+        <th >Pseudo</th>
+        <th >Score</th>
+    </thead>
+    </tr>';
+
+    $count = 0;
+    foreach ($highScores as $pseudo => $score) {
+
+        $count++;
+        if ($pseudo == $userLogin){
+            echo "<tr class='table-danger'><td>{$count}</td><td>{$pseudo}</td><td>{$score}%</td></tr>";
+        } else {
+            echo "<tr><td>{$count}</td><td>{$pseudo}</td><td>{$score}%</td></tr>";
         }
     }
-    ?>
-        </table>
-    <?php
+
+    echo '</tbody></table>';
+    echo '</div>';
+
+
+
     }
