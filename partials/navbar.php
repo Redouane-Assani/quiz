@@ -14,33 +14,37 @@
 
 <body>
     <header>
+        <nav class= "navbar navbar-expand-md fixed-top bg-primary">
+            <div class="container">
+                <!-- Bouton responsive -->
+                <button class="navbar-toggler btn-navbar" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
 
-        <!-- NAVBAR A MODIFIER : 7D -->
-
-
-
-        <nav>
-            <a href="./scripts/disconnect.php"><ul>Déconnexion</ul></a>
-            <br><!-- TACHE 3G : Ajouter un lien vers la page admin.php -->
-            <?php
-            /**
-            * ------------------TACHE 5E : N'afficher le lien vers "Administration" QUE si l'utilisateur est log comme admin----------------------------
-            */
-            if($_SESSION['authenticated'] == 'admin'){
-                echo '<a href="admin.php"><ul>Admin</ul></a>';
-            }
-
-            ?>
-                <a href="highScores.php"><ul>Meilleurs scores</ul></a>
-
-            <a href="index.php"><ul>Accueil</ul></a>
-            <ul><a href="quiz.php">Quiz</a></ul>
-            <!-- <a href="admin.php"><ul>Admin</ul></a> -->
+                
+                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary" href="./scripts/disconnect.php">Déconnexion</a>
+                        </li>
+                        <?php
+                        if($_SESSION['authenticated'] == 'admin'){
+                            echo '<li class="nav-item text-secondary"><a href="admin.php">Admin</a></li>';
+                        } ?>
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary" href="highScores.php">Meilleurs scores</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary" href="index.php">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-secondary" href="quiz.php">Quiz</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
         </nav>
-
-
-
-
     </header>
 
 
