@@ -21,15 +21,21 @@ class qcmImage
      * Constructeur de la classe qcmTexte
      */
     public function __construct(
-        private $imageData, ) {}
+        private int $databaseId,
+        private $imageData,
+        private string $answerA,
+        private string $answerB, 
+        private string $answerC, 
+        private string $answerD, 
+        private string $goodAnswer) {}
     
 
     /**
      * Crée à partir de du flux binaire extrait de la base de données une balise HTML <img>
      */
-    private function displayImage()
+    private function displayImage($width)
     {
-        echo '<img src = "data:image/png;base64,' . base64_encode($this->imageData) . '" width = "400px"/>';
+        echo '<img src = "data:image/png;base64,' . base64_encode($this->imageData) . '" width = "'.$width.'"/>';
     }
 
     /**
@@ -37,7 +43,9 @@ class qcmImage
      */
     public function displayQuestion()
     {
-     }
+        echo "À quoi correspond cette image ?";
+        $this->displayImage(300);
+    }
 
 
     /**
@@ -45,7 +53,30 @@ class qcmImage
      */
     public function displayAnswerForm()
     {
-      }
+        echo '
+        <form action="scripts/validateAnswer.php" method="GET"> 
+            <fieldset>
+                <legend>Choisissez une réponse :</legend>
+                <div>
+                    <input type="radio" id="answerA" name="answer" value="a"/>
+                    <label for="answerA">'.$this->answerA.'</label>
+                </div>
+                  <div>
+                    <input type="radio" id="answerB" name="answer" value="b"/>
+                    <label for="answerB">'.$this->answerB.'</label>
+                </div>
+                  <div>
+                    <input type="radio" id="answerC" name="answer" value="c"/>
+                    <label for="answerC">'.$this->answerC.'</label>
+                </div>
+                  <div>
+                    <input type="radio" id="answerD" name="answer" value="d"/>
+                    <label for="answerD">'.$this->answerD.'</label>
+                </div>
+            </fieldset>
+            <input type="submit" value="Valider" />
+        </form>';
+    }
 
 
     /**
@@ -53,6 +84,7 @@ class qcmImage
      */
     public function getDatabaseId()
     {
+        return $this->databaseId;
      }
 
 
@@ -61,6 +93,7 @@ class qcmImage
      */
     public function getGoodAnswer()
     {
+        return $this->goodAnswer;
      }
 
     /**
@@ -68,6 +101,22 @@ class qcmImage
      */
     public function getGoodAnswerInTextForm()
     {
+        switch ($this->goodAnswer) {
+            case 'a':
+                $answer = $this->answerA;
+                break;
+            case 'b':
+                $answer = $this->answerB;
+                break;
+            case 'c':
+                $answer = $this->answerC;
+                break;
+            case 'd':
+                $answer = $this->answerD;
+                break;
+        };
+
+        return $answer;
     }
 
     /**
@@ -75,9 +124,7 @@ class qcmImage
      */
     public function getQuestion()
     {
-          
+        echo "À quoi correspond cette image ?";
+        $this->displayImage(30);
     }
-
-
-
 }

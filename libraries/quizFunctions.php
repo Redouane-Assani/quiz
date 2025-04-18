@@ -20,7 +20,12 @@ function displayLastQuestionResult(){
                 // -----------------7B : afficher la réponse textuelle, pas 'a', 'b'...--------------------
                 $correctAnswer = $qcm->getGoodAnswerInTextForm();
                 break;
-            // -----------------7C : case'qcm-image'--------------------   
+            // -----------------7C : case'qcm-image'--------------------
+            case 'qcm-image':
+                require_once('classes/qcmImage.php');
+                require_once('libraries/databaseFunctions.php');
+                $qcm = GetQcmImageById($_SESSION['question']);
+                $question = $qcm->getQuestion();
             default:
                 return;
         }            
@@ -73,8 +78,9 @@ function displayQuestion(){
         $randomChoice = $typesOfQuestions[array_rand($typesOfQuestions)];
         switch($randomChoice){  
             case 'CG':
-                // -----------------7C : générée aléatoirement qcmTexte ou qcmImage--------------------
-                $randomQuestion = randomQcmTexteQuestion('CG');
+                $randomQuestions = [randomQcmTexteQuestion('CG'), randomQcmImageQuestion('CG')];
+                $cle = array_rand($randomQuestions);
+                $randomQuestion = $randomQuestions[$cle];
                 break;
             case 'SIO':
                 $randomQuestion = randomQcmTexteQuestion('SIO');
@@ -102,6 +108,10 @@ function displayQuestion(){
                 $correctAnswer = $randomQuestion[2];
                 break;
             // -----------------7C : case'qcm-image'--------------------
+            case "qcm-image":
+                $question = $randomQuestion[1]->getDatabaseId();
+                $correctAnswer = $randomQuestion[1]->getGoodAnswer();
+                break;
             default:
                 header("Location: index.php");
                 break;
@@ -131,6 +141,11 @@ function displayQuestion(){
             <?php
             break;
         // -----------------7C : case'qcm-image'--------------------
+        case "qcm-image":
+            $qcm = GetQcmImageById($question);
+            $qcm->displayQuestion();
+            $qcm->displayAnswerForm();
+            break;
         default:
             header("Location: index.php");
             break;
@@ -163,6 +178,13 @@ function randomQcmTexteQuestion(string $questionFamily){
  */
 function randomQcmImageQuestion(string $questionFamily){
     // -----------------7C --------------------
+    require_once('./libraries/databaseFunctions.php');
+    require_once('./classes/qcmImage.php');
+    $tableauid = GetQcmImageIdsByType($questionFamily);
+    $cle=array_rand($tableauid);
+    $valeur=$tableauid[$cle];
+    $randomQcm=GetQcmImageById($valeur);
+    return ['qcm-image', $randomQcm];
  }
  
 
