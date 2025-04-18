@@ -9,7 +9,8 @@ function displayLastQuestionResult(){
         $correctAnswer = "";
         switch($_SESSION["questionType"]){
             case 'direct':
-                // Affecter à $question et $correctAnswer les valeurs adéquates, stockées dans la session
+                $question = $_SESSION["question"];
+                $correctAnswer = $_SESSION["expectedAnswer"];
                 break;
             case 'qcm-texte':
                 require_once('classes/qcmTexte.php');
@@ -17,7 +18,7 @@ function displayLastQuestionResult(){
                 $qcm = GetQcmTexteById($_SESSION["question"]);
                 $question = $qcm->getQuestion();
                 // -----------------7B : afficher la réponse textuelle, pas 'a', 'b'...--------------------
-                $correctAnswer = $qcm->getGoodAnswer();
+                $correctAnswer = $qcm->getGoodAnswerInTextForm();
                 break;
             // -----------------7C : case'qcm-image'--------------------   
             default:
@@ -25,11 +26,15 @@ function displayLastQuestionResult(){
         }            
         if ($_GET["answer"] == $_SESSION["expectedAnswer"]){
 ?>
-           <!-- Afficher un message de félicitations rappelant la question et la réponse donnée -->
+           <h4><i>Bravo ! La réponse à cette question :</i></h4>
+            <p><i><?=$question?></i></p>
+            <h4><i>était bien : <?=$correctAnswer?> !</i></h4>
 <?php
         } else {
 ?>
-            <!-- Afficher un message indiquant l'erreur, rappelant la question et donnant la bonne réponse -->
+            <h4><i>Dommage ! La réponse à cette question :</i></h4>
+            <p><i><?=$question?></i></p>
+            <h4><i>était en fait : <?=$correctAnswer?> !</i></h4>
 <?php
 
         }

@@ -8,7 +8,7 @@ include('./partials/navbar.php');
     // Si l'utilisateur a déjà démarré un quiz
     if (sessionHasCurrentQuiz() == true) 
     {
-        // -------------------------------6D------------------------------------
+        displayLastQuestionResult();
         $progressionPercentage = round($_SESSION["questionNumber"] / $_SESSION["totalQuestions"] * 100, 0);
         // Affichage du pourcentage de progression
 ?>
@@ -23,7 +23,7 @@ include('./partials/navbar.php');
         else {
             header("Location: quizEnd.php");
         }
-    } 
+    }
     // Si un nouveau quiz a été lancé via le formulaire
     elseif ( $_GET["startQuiz"]!= null)
     {
