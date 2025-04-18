@@ -4,7 +4,9 @@ require('./libraries/sessionFunctions.php');
 require('./libraries/quizFunctions.php');
 include('./partials/navbar.php');
 #Page principale du quiz
-
+echo "<div class='row mx-3 mt-5'>
+        <div class='col-12 mt-5'></div>
+        <div class='col-12 offset-md-1 col-md-10 offset-xl-2 col-xl-8'>";
     // Si l'utilisateur a déjà démarré un quiz
     if (sessionHasCurrentQuiz() == true) 
     {
@@ -41,14 +43,26 @@ include('./partials/navbar.php');
         ?>
 
 
-            <form action="quiz.php" method="GET">
-                <input type="hidden" name="startQuiz" value="yes">
-                <label for="nbQuestions">Choisissez le nombre de questions du Quiz : </label>
-                <input type="number" name="nbQuestions" id="nbQuestions" value ="5" >
-                <input type="submit" value="Démarrer un Quiz">
+            <form class="form" action="quiz.php" method="GET">
+                <div class="form-group">
+                    <div class="col-sm-8 col-lg-6 offset-lg-3 col-12">
+                        <input type="hidden" name="startQuiz" value="yes">
+                    </div>
+                    <div class="col-sm-4 col-lg-3 offset-lg-3 col-12 ">
+                        <label for="nbQuestions">Choisissez le nombre de questions du Quiz : </label>
+                    </div>
+                    <div class="col-sm-8 col-lg-6 offset-lg-3 col-12">
+                        <input type="number" name="nbQuestions" id="nbQuestions" value ="5" >
+                        <input type="submit" value="Démarrer un Quiz">
+                    </div>
+                </div>
             </form>
         <?php
     }
+    echo"</div>    
+        <div class='col-12 mt-5'></div>
+        <div class='col-12 offset-md-1 col-md-10 offset-xl-2 col-xl-8'>
+    </div>";
 ?>
 
 
