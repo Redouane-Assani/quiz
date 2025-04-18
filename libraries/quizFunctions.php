@@ -18,7 +18,7 @@ function displayLastQuestionResult(){
                 $qcm = GetQcmTexteById($_SESSION["question"]);
                 $question = $qcm->getQuestion();
                 // -----------------7B : afficher la réponse textuelle, pas 'a', 'b'...--------------------
-                $correctAnswer = $qcm->getGoodAnswer();
+                $correctAnswer = $qcm->getGoodAnswerInTextForm();
                 break;
             // -----------------7C : case'qcm-image'--------------------
             case 'qcm-image':

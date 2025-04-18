@@ -73,6 +73,18 @@ function getUsers(){
     $dbh = ConnexionDB();
 
     // Penser à fermer la connexion après avoir complété un tableau avec la liste des utilisateurs. Ce tableau sera ensuite retourné.
+    $utilisateur = [];
+    $statement = $dbParams['querySQL']['getUsers'];
+    $pdoStmt = $dbh->query($statement);
+    while (($row = $pdoStmt->fetch())) {
+        $result = $row['uNom'];
+        $utilisateur[] = $result ;
+    }
+    
+    // fermeture de la connexion
+    $pdoStmt=null;
+    $dbh=null;
+    return $utilisateur;
 }
 
 /**
@@ -81,28 +93,41 @@ function getUsers(){
  * @param string $password
  * @param string $role 'user' ou 'admin'
  */
-function insertUser(){
+function insertUser($username, $password, $role){
     // ----------------------6G---------------------------
     // Récupération des paramètres et de la poignée de connexion
     $dbParams = GetDbParams();
     $dbh = ConnexionDB();
-        
+
+    $statement = $dbParams['querySQL']['addUser'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':nom', $username);    // Lien de variable nécessaire pour l'exécution de la requête préparée
+    $pdoStmt->bindParam(':mdp', $password);
+    $pdoStmt->bindParam(':role', $role);
+    $pdoStmt->execute();
     //Utiliser la requête addUser pour ajouter un utilisateur à la BDD dont les informations seront fournies en paramètres (bien regarder la doc)
 
     // Penser à fermer la connexion
-    
+    $pdoStmt=null;
+    $dbh=null;
 }
 
 /**
  * Supprime un utilisateur de la base de données
  * @param string $username l'utilisateur à supprimer
  */
-function deleteUser(){
-    // ----------------------6H---------------------------
+function deleteUser($username){
     // Récupération des paramètres et de la poignée de connexion
     $dbParams = GetDbParams();
     $dbh = ConnexionDB();
+    $statement = $dbParams['querySQL']['deleteUser'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':nom', $username);    // Lien de variable nécessaire pour l'exécution de la requête préparée
+    $pdoStmt->execute();
 
+    // fermeture de la connexion
+    $pdoStmt = null;
+    $dbh = null;
     //Utiliser la requête deleteUser pour supprimer un utilisateur de la BDD dont le nom aura été fourni en paramètre (bien regarder la doc)
 
     // Penser à fermer la connexion
@@ -121,12 +146,22 @@ function getQuestionTypes(){
     $dbh = ConnexionDB();
   
     //Utiliser la requête getQuestionTypes pour obtenir un set de résultat contenant les sigles et description
-
+    // La requête est lue directement depuis le contenu du fichier database.cfg, converti en tableau plus haut.
+    $statement = $dbParams['querySQL']['getQuestionTypes'];  
     // Parcourir ce set de résultat et peupler un tableau [sigle] => description
+    $pdoStmt = $dbh->query($statement);
+    $typeQuestion = [];
+    while (($ligne = $pdoStmt->fetch())) { 
 
+        $sigle=$ligne['tSigle'];
+        $description=$ligne['tDescription'];
+        $typeQuestion[$sigle]=$description;
+    }
     // Penser à fermer la connexion
-
+    $pdoStmt=null;
+    $dbh=null;
     // Retourner le tableau
+    return $typeQuestion;
 }
 
 
@@ -297,8 +332,21 @@ function GetQcmImageById(int $id)
  * @return Array [pseudo] => score en pourcentage
  */
 function getScores(){
-   // -------------------------7A------------------------------
+    $UserandScore = array();
+    
+    $dbParams = GetDbParams();
+    $dbh = ConnexionDB();
 
+    $statement = $dbParams['querySQL']['getScores'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->execute();
+
+    while ($row = $pdoStmt->fetch())    // Remplissage avec chaque ligne du résultat de la requête
+    {
+        $UserandScore[$row['uNom']] = (int)$row['uMeilleurScore'];
+    }
+
+    return $UserandScore;
 }
 
 
@@ -309,7 +357,25 @@ function getScores(){
  * @return int le meilleur score actuel
  */
 function getUserScore(string $username){
-    // -------------------------7A------------------------------
+    $dbParams = GetDbParams();
+    $dbh = ConnexionDB();
+        // La requête est lue directement depuis le contenu du fichier database.cfg, converti en tableau plus haut.
+    $statement = $dbParams['querySQL']['getUserScore'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':nom', $username);
+    $pdoStmt->execute();
+
+    $result = $pdoStmt->fetch();
+    if ($result){
+        $score=$result['uMeilleurScore'];
+    }
+    else{
+        $score=0;
+    }
+    $pdoStmt=null;
+    $dbh=null;
+
+    return $score;
 }
 
 
@@ -319,5 +385,16 @@ function getUserScore(string $username){
  * @param int $score
  */
 function editUserScore(string $username, int $score){
-     // -------------------------7A------------------------------
+    $dbParams =GetDbParams();
+    $dbh = ConnexionDB();
+
+    $statement = $dbParams['querySQL']['editUserScore'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':nom', $username);
+    $pdoStmt->bindParam(':score', $score);
+    $pdoStmt->execute();
+
+    $statement = null;
+    $pdoStmt = null;
 }
+

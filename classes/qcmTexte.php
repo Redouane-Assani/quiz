@@ -95,7 +95,20 @@ class qcmTexte
      */
     public function getGoodAnswerInTextForm()
     {
-       //------------------------7B------------------
+      switch($this->goodAnswer){
+        case "a":
+            return $this->answerA;
+            break;
+        case "b":
+            return $this->answerB;
+            break;
+        case "c":
+            return $this->answerC;
+            break;
+        case "d":
+            return $this->answerD;
+            break;
+      }
     }
 
 }

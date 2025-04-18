@@ -101,15 +101,9 @@ function isUserAdmin()
 function getUserList()
 {
     // -------------6F-----------------
-    $users = [];
-    $lines = file('./login_data/logins.csv');
-
-    foreach ($lines as $line) {
-        $userInfos = explode(";", $line);
-        $users[] = $userInfos[0];
-    }
-
-    return $users;
+    require_once("./libraries/databaseFunctions.php");
+    $utilisateur = getUsers();
+    return $utilisateur;
 }
 
 
