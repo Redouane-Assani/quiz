@@ -254,8 +254,21 @@ function GetQcmImageById(int $id)
  * @return Array [pseudo] => score en pourcentage
  */
 function getScores(){
-   // -------------------------7A------------------------------
+    $UserandScore = array();
+    
+    $dbParams = GetDbParams();
+    $dbh = ConnexionDB();
 
+    $statement = $dbParams['querySQL']['getScores'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->execute();
+
+    while ($row = $pdoStmt->fetch())    // Remplissage avec chaque ligne du résultat de la requête
+    {
+        $UserandScore[$row['uNom']] = (int)$row['uMeilleurScore'];
+    }
+
+    return $UserandScore;
 }
 
 
@@ -266,7 +279,25 @@ function getScores(){
  * @return int le meilleur score actuel
  */
 function getUserScore(string $username){
-    // -------------------------7A------------------------------
+    $dbParams = GetDbParams();
+    $dbh = ConnexionDB();
+        // La requête est lue directement depuis le contenu du fichier database.cfg, converti en tableau plus haut.
+    $statement = $dbParams['querySQL']['getUserScore'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':nom', $username);
+    $pdoStmt->execute();
+
+    $result = $pdoStmt->fetch();
+    if ($result){
+        $score=$result['uMeilleurScore'];
+    }
+    else{
+        $score=0;
+    }
+    $pdoStmt=null;
+    $dbh=null;
+
+    return $score;
 }
 
 
@@ -276,5 +307,16 @@ function getUserScore(string $username){
  * @param int $score
  */
 function editUserScore(string $username, int $score){
-     // -------------------------7A------------------------------
+    $dbParams =GetDbParams();
+    $dbh = ConnexionDB();
+
+    $statement = $dbParams['querySQL']['editUserScore'];
+    $pdoStmt = $dbh->prepare($statement);
+    $pdoStmt->bindParam(':nom', $username);
+    $pdoStmt->bindParam(':score', $score);
+    $pdoStmt->execute();
+
+    $statement = null;
+    $pdoStmt = null;
 }
+
