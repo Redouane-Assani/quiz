@@ -8,19 +8,9 @@
  */
 function getHighScores()
 {
+    require_once('libraries/databaseFunctions.php');
 
-    //----------------7A : A modifier-----------------------
-
-
-    $scoreArray = [];
-    $scorefile=file('./login_data/highScores.csv');
-    #A COMPLETER : 
-    # Remplir le tableau $scoreArray avec les scores des utilisateurs en valeur, indexés sur leurs pseudos (clés)
-    foreach ($scorefile as $line ){
-        $scoreInfo = explode(";", $line);
-        $scoreArray[$scoreInfo[0]] = $scoreInfo[1] ;
-
-    } 
+    $scoreArray = getScores();
     return $scoreArray;
 }
 
@@ -48,48 +38,23 @@ function getHighScoresByDescendingScore()
  * @return bool true si le score a été ajouté ; false si l'utilisateur avait déjà un meilleur score
  */
 function insertScoreIfHigher($login, $score){
+    require_once('libraries/databaseFunctions.php');
 
     //----------------7A : A modifier-----------------------
 
     $newHigherScore = false;
-    $find = false;
     $scoresList = getHighScores();
-    $file = fopen("./login_data/highScores.csv", "r+");
-
+    
     foreach ($scoresList as $scorer => $points) {
         if ($login == $scorer) {
-            $find = true;
             
             if ($score > $points) {
                 $newHigherScore = true;
-                $data = "$login;$score";
-                foreach ($scoresList as $scorer => $points) {
-                    $data;
-                    if ($login == $scorer) {
-                        $data = "$login;$score\n";
-                    } else {
-                        $data = "$scorer;$points";
-                    }
-
-                    fwrite($file, $data);
-                }
-
-                fwrite($file, "");
+                editUserScore($login, $score);
             }
-            
-            var_dump($find);
             break;
         }
     }
-
-    if (!$find) {
-        $file = fopen("./login_data/highScores.csv", "a+");
-        $newHigherScore = true;
-        $data = "$login;$score\n";
-        fwrite($file, $data);
-    }
-
-    fclose($file);
     return $newHigherScore;
 }
 
