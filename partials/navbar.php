@@ -14,10 +14,10 @@
 
 <body>
     <header>
-        <nav class= "navbar navbar-expand-md fixed-top">
+        <nav class= "navbar navbar-expand-md fixed-top bg-primary">
             <div class="container">
                 <!-- Bouton responsive -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                <button class="navbar-toggler btn-navbar" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
                 </button>
@@ -26,20 +26,20 @@
                 <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
                     <ul class="navbar-nav">
                         <li class="nav-item">
-                            <a class="nav-link" href="./scripts/disconnect.php">Déconnexion</a>
+                            <a class="nav-link text-secondary" href="./scripts/disconnect.php">Déconnexion</a>
                         </li>
                         <?php
                         if($_SESSION['authenticated'] == 'admin'){
-                            echo '<li class="nav-item"><a href="admin.php">Admin</a></li>';
+                            echo '<li class="nav-item text-secondary"><a href="admin.php">Admin</a></li>';
                         } ?>
                         <li class="nav-item">
-                            <a class="nav-link" href="highScores.php">Meilleurs scores</a>
+                            <a class="nav-link text-secondary" href="highScores.php">Meilleurs scores</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="index.php">Accueil</a>
+                            <a class="nav-link text-secondary" href="index.php">Accueil</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="quiz.php">Quiz</a>
+                            <a class="nav-link text-secondary" href="quiz.php">Quiz</a>
                         </li>
                     </ul>
                 </div>

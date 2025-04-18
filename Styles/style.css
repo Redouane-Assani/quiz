@@ -1,3 +1,10 @@
+:root{
+    /* changer les couleur */
+    --bs-primary-rgb: 197, 179, 164;
+    --bs-secondary-rgb: 121, 100, 82;
+    
+    }
+
 body{
     background-color: rgb(121, 100, 82);
     color: rgb(243, 255, 255);
@@ -22,3 +29,7 @@ a {
     border-color: var(--secondary);
  }
 
+ .btn-navbar {
+    background-color: var(--bs-primary-rgb);
+    border-color: var(--bs-secondary-rgb);
+ }
